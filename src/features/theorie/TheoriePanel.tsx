@@ -104,7 +104,7 @@ export function TheoriePanel() {
           Quiz
         </button>
         <span className="ml-auto text-xs font-semibold text-ink-soft">
-          17 fiches · 60 questions
+          18 fiches · 60 questions
         </span>
       </div>
 
