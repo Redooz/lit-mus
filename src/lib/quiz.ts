@@ -22,7 +22,7 @@ const TAILLE_POOL_DISTRACTEURS = 8;
 export function shuffleWithRng<T>(items: readonly T[], rng: Rng = Math.random): T[] {
   const copie = [...items];
   for (let i = copie.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rng() * (i + 1));
+    const j = Math.min(i, Math.floor(rng() * (i + 1)));
     [copie[i], copie[j]] = [copie[j], copie[i]];
   }
   return copie;
@@ -38,7 +38,8 @@ export function pickRandomStart(
   if (dernierDepart <= debutSec) {
     return debutSec;
   }
-  return debutSec + Math.floor(rng() * (dernierDepart - debutSec + 1));
+  const amplitude = dernierDepart - debutSec;
+  return debutSec + Math.min(amplitude, Math.floor(rng() * (amplitude + 1)));
 }
 
 /** Pertinence d'une œuvre comme distracteur : même époque, même genre, même formation. */
@@ -159,7 +160,7 @@ export function pickNextPracticeOeuvre(
   const candidats = currentId
     ? REPERTOIRE.filter((oeuvre) => oeuvre.id !== currentId)
     : REPERTOIRE;
-  return candidats[Math.floor(rng() * candidats.length)];
+  return candidats[Math.min(candidats.length - 1, Math.floor(rng() * candidats.length))];
 }
 
 export function evaluateReponse(

@@ -73,6 +73,10 @@ describe('Mélange déterministe', () => {
     expect(shuffleWithRng([], () => 0)).toEqual([]);
     expect(shuffleWithRng(['seul'], () => 0)).toEqual(['seul']);
   });
+
+  it('reste valide même si le générateur renvoie 1', () => {
+    expect(shuffleWithRng(['a', 'b', 'c'], () => 1)).toEqual(['a', 'b', 'c']);
+  });
 });
 
 describe('Point de départ d’un extrait', () => {
@@ -83,6 +87,7 @@ describe('Point de départ d’un extrait', () => {
     expect(pickRandomStart(oeuvre, 45, () => 0)).toBe(10);
     expect(pickRandomStart(oeuvre, 45, () => 0.5)).toBe(33);
     expect(pickRandomStart(oeuvre, 45, () => 0.999999)).toBe(55);
+    expect(pickRandomStart(oeuvre, 45, () => 1)).toBe(55);
   });
 
   it('se rabat sur le début quand la plage est trop courte ou tout juste suffisante', () => {
@@ -254,6 +259,9 @@ describe('Mode Pratique', () => {
     expect(pickNextPracticeOeuvre(null, () => 0).id).toBe(REPERTOIRE[0].id);
     expect(pickNextPracticeOeuvre(REPERTOIRE[0].id, () => 0).id).toBe(REPERTOIRE[1].id);
     expect(pickNextPracticeOeuvre(REPERTOIRE[0].id, () => 0.999).id).toBe(
+      REPERTOIRE[REPERTOIRE.length - 1].id,
+    );
+    expect(pickNextPracticeOeuvre(REPERTOIRE[0].id, () => 1).id).toBe(
       REPERTOIRE[REPERTOIRE.length - 1].id,
     );
   });

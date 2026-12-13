@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Ear, LoaderCircle, Pause, Play, RotateCcw, Shuffle, TriangleAlert } from 'lucide-react';
 import { Oeuvre } from '../types/domain';
 import { formatTime, pickRandomStart } from '../lib/quiz';
-import { excerptElapsed } from '../lib/player';
+import { excerptElapsed, hasReachedEnd } from '../lib/player';
 import { consumeListen, createListenBudget, listensLeft } from '../lib/listenBudget';
 import { useYoutubePlayer } from '../hooks/useYoutubePlayer';
 
 const DUREE_EXTRAIT_PAR_DEFAUT = 45;
+const TOLERANCE_DEBUT_SEC = 1;
 
 // Hauteurs décoratives stables : la forme d'onde ne révèle aucune information sur l'œuvre.
 const BARRES = Array.from({ length: 44 }, (_, index) => {
@@ -29,8 +30,6 @@ export function BlindPlayer({
   maxEcoutes = null,
   onNext,
 }: BlindPlayerProps) {
-  const { hostRef, status, playing, currentTime, load, play, pause, seek } = useYoutubePlayer();
-  const [charge, setCharge] = useState(false);
   const [budget, setBudget] = useState(() =>
     maxEcoutes === null ? null : createListenBudget(maxEcoutes),
   );
@@ -40,38 +39,47 @@ export function BlindPlayer({
     [oeuvre, dureeExtraitSec],
   );
   const finSec = debutSec + dureeExtraitSec;
+  const bornesRef = useRef({ debutSec, finSec });
+  bornesRef.current = { debutSec, finSec };
+
+  const surLectureDemarree = useCallback((positionSec: number) => {
+    const bornes = bornesRef.current;
+    const depuisLeDebut = positionSec <= bornes.debutSec + TOLERANCE_DEBUT_SEC;
+    if (!depuisLeDebut && !hasReachedEnd(positionSec, bornes.finSec)) {
+      return;
+    }
+    setBudget((actuel) => (actuel ? consumeListen(actuel) : actuel));
+  }, []);
+
+  const { hostRef, status, playing, currentTime, preparer, play, pause, seek, resetError } =
+    useYoutubePlayer({ onPlaybackStarted: surLectureDemarree });
+
   const ecoule = excerptElapsed(currentTime, debutSec, dureeExtraitSec);
   const restantes = budget ? listensLeft(budget) : null;
   const epuise = budget !== null && restantes === 0;
+  const pret = status === 'ready';
 
   useEffect(() => {
-    setCharge(false);
     setBudget(maxEcoutes === null ? null : createListenBudget(maxEcoutes));
   }, [oeuvre.id, maxEcoutes]);
+
+  useEffect(() => {
+    void preparer({ videoId: oeuvre.youtubeId, debutSec, finSec });
+  }, [preparer, oeuvre.youtubeId, debutSec, finSec]);
 
   function basculerLecture() {
     if (playing) {
       pause();
       return;
     }
-    if (epuise) {
+    if (status === 'error') {
+      resetError();
       return;
     }
-    if (!charge) {
-      setCharge(true);
-      void load({ videoId: oeuvre.youtubeId, debutSec, finSec });
-    } else {
-      play();
+    if (epuise || !pret) {
+      return;
     }
-    if (budget) {
-      setBudget((actuel) => (actuel ? consumeListen(actuel) : actuel));
-    }
-  }
-
-  function recommencer() {
-    if (charge) {
-      seek(0);
-    }
+    play();
   }
 
   return (
@@ -88,6 +96,7 @@ export function BlindPlayer({
       <div
         ref={hostRef}
         aria-hidden
+        inert
         className="pointer-events-none absolute left-0 top-0 h-px w-px overflow-hidden opacity-0"
       />
 
@@ -97,7 +106,9 @@ export function BlindPlayer({
           Écoute à l’aveugle
         </span>
         <span className="rounded-full border border-ink/10 bg-white/60 px-3 py-1 text-xs font-semibold text-ink-soft">
-          {budget === null ? 'Écoutes illimitées' : `${restantes} écoute${restantes === 1 ? '' : 's'} restante${restantes === 1 ? '' : 's'}`}
+          {budget === null
+            ? 'Écoutes illimitées'
+            : `${restantes} écoute${restantes === 1 ? '' : 's'} restante${restantes === 1 ? '' : 's'}`}
         </span>
       </div>
 
@@ -125,11 +136,11 @@ export function BlindPlayer({
         <button
           type="button"
           onClick={basculerLecture}
-          disabled={epuise || status === 'error'}
-          aria-label={playing ? 'Mettre en pause' : charge ? 'Lire l’extrait' : 'Écouter l’extrait'}
+          disabled={epuise}
+          aria-label={playing ? 'Mettre en pause' : 'Lire l’extrait'}
           className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-rose text-white shadow-lg shadow-rose/30 transition hover:scale-105 hover:bg-rose/90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {status === 'loading' && !playing ? (
+          {!pret && status === 'loading' ? (
             <LoaderCircle className="h-7 w-7 animate-spin" aria-hidden />
           ) : playing ? (
             <Pause className="h-7 w-7" aria-hidden />
@@ -157,8 +168,8 @@ export function BlindPlayer({
 
         <button
           type="button"
-          onClick={recommencer}
-          disabled={!charge}
+          onClick={() => seek(0)}
+          disabled={!pret}
           aria-label="Revenir au début de l’extrait"
           className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/10 bg-white/70 text-ink transition hover:bg-white disabled:opacity-40"
         >
@@ -169,14 +180,14 @@ export function BlindPlayer({
       <div className="relative mt-5 flex flex-wrap items-center justify-between gap-3">
         <p aria-live="polite" className="text-xs font-medium text-ink-soft">
           {status === 'error'
-            ? 'Le lecteur YouTube n’a pas pu démarrer. Vérifie ta connexion puis réessaie.'
+            ? 'Le lecteur YouTube n’a pas pu démarrer. Appuie sur lecture pour réessayer.'
             : epuise
               ? 'Nombre d’écoutes atteint pour cet extrait.'
               : playing
                 ? 'Lecture en cours…'
-                : charge
+                : pret
                   ? 'Extrait prêt à être réécouté.'
-                  : 'Appuie sur lecture pour commencer.'}
+                  : 'Le lecteur se prépare…'}
         </p>
 
         {onNext ? (
@@ -192,10 +203,20 @@ export function BlindPlayer({
       </div>
 
       {status === 'error' ? (
-        <p className="relative mt-4 inline-flex items-center gap-2 rounded-xl bg-rose-soft px-3 py-2 text-xs font-semibold text-ink">
+        <div className="relative mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-rose-soft px-3 py-2 text-xs font-semibold text-ink">
           <TriangleAlert className="h-4 w-4" aria-hidden />
-          Vérifie ta connexion Internet, puis recharge la page si le problème persiste.
-        </p>
+          Vérifie ta connexion Internet, puis réessaie.
+          <button
+            type="button"
+            onClick={() => {
+              resetError();
+              void preparer({ videoId: oeuvre.youtubeId, debutSec, finSec });
+            }}
+            className="rounded-full bg-ink px-3 py-1 text-paper transition hover:bg-ink/90"
+          >
+            Réessayer
+          </button>
+        </div>
       ) : null}
     </article>
   );

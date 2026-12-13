@@ -5,6 +5,7 @@ export interface YTPlayer {
   getCurrentTime(): number;
   getDuration(): number;
   loadVideoById(options: { videoId: string; startSeconds?: number }): void;
+  cueVideoById(options: { videoId: string; startSeconds?: number }): void;
   destroy(): void;
 }
 
@@ -18,6 +19,8 @@ export interface YTNamespace {
     element: HTMLElement,
     options: {
       videoId?: string;
+      width?: number | string;
+      height?: number | string;
       playerVars?: Record<string, string | number>;
       events?: {
         onReady?: (event: YTPlayerEvent) => void;
