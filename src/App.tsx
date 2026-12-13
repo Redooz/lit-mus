@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BookOpen, ClipboardCheck, Headphones, Sparkles } from 'lucide-react';
 import { PratiquePanel } from './features/pratique/PratiquePanel';
+import { SimulationPanel } from './features/simulation/SimulationPanel';
 import { hashForRoute, Route, routeFromHash } from './lib/router';
 import { REPERTOIRE } from './data/repertoire';
 
@@ -94,12 +95,7 @@ export default function App() {
 
       <main id="contenu" className="mx-auto w-full max-w-3xl flex-1 px-5 pb-16 pt-8">
         {route === 'pratique' ? <PratiquePanel /> : null}
-        {route === 'simulation' ? (
-          <PanneauAVenir
-            titre="Mode Simulation"
-            description="Une épreuve chronométrée avec un nombre d’extraits limité, deux écoutes maximum par extrait et un bilan détaillé à la fin."
-          />
-        ) : null}
+        {route === 'simulation' ? <SimulationPanel /> : null}
         {route === 'repertoire' ? (
           <PanneauAVenir
             titre="Répertoire"
