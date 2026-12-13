@@ -104,7 +104,8 @@ function FicheDetail({ fiche }: { fiche: FicheTheorie }) {
   return (
     <article
       id={`fiche-${fiche.id}`}
-      className="overflow-hidden rounded-[2rem] border border-ink/10 bg-card shadow-[0_18px_44px_-30px_rgba(16,48,64,0.5)]"
+      tabIndex={-1}
+      className="overflow-hidden rounded-[2rem] border border-ink/10 bg-card shadow-[0_18px_44px_-30px_rgba(16,48,64,0.5)] focus:outline-none"
     >
       <header className="border-b border-ink/10 bg-violet-soft/50 p-5 sm:p-6">
         <p className="text-xs font-bold uppercase tracking-wide text-violet">

@@ -22,19 +22,32 @@ export interface StockageLocal {
   removeItem(cle: string): void;
 }
 
+function avecOptionsMelangees(question: QuestionTheorie, rng: Rng): QuestionTheorie {
+  return { ...question, options: shuffleWithRng(question.options, rng) };
+}
+
 export function choisirQuestions(
   theme: ThemeTheorie,
   nombre = NOMBRE_QUESTIONS_QUIZ,
   rng: Rng = Math.random,
 ): QuestionTheorie[] {
-  const pool =
-    theme === 'mixte'
-      ? QUESTIONS_THEORIE
-      : QUESTIONS_THEORIE.filter((question) => question.theme === theme);
+  if (theme === 'mixte') {
+    const parEpoque = Math.ceil(nombre / EPOQUES.length);
+    const tirage = EPOQUES.flatMap((epoque) =>
+      shuffleWithRng(
+        QUESTIONS_THEORIE.filter((question) => question.theme === epoque.id),
+        rng,
+      ).slice(0, parEpoque),
+    );
+    return shuffleWithRng(tirage, rng)
+      .slice(0, nombre)
+      .map((question) => avecOptionsMelangees(question, rng));
+  }
 
+  const pool = QUESTIONS_THEORIE.filter((question) => question.theme === theme);
   return shuffleWithRng(pool, rng)
     .slice(0, Math.min(nombre, pool.length))
-    .map((question) => ({ ...question, options: shuffleWithRng(question.options, rng) }));
+    .map((question) => avecOptionsMelangees(question, rng));
 }
 
 export function estCorrecte(question: QuestionTheorie, optionId: string): boolean {

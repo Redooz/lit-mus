@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { QUESTIONS_THEORIE } from '../data/questions';
+import { QUESTIONS_BY_ID, QUESTIONS_THEORIE } from '../data/questions';
 import { FICHE_BY_ID } from '../data/theorie';
 import type { QuestionTheorie } from '../types/domain';
 import {
@@ -66,17 +66,33 @@ describe('Tirage du quiz', () => {
     expect(questions.every((question) => question.theme === 'baroque')).toBe(true);
   });
 
-  it('mélange le thème mixte sur plusieurs époques', () => {
+  it('équilibre le thème mixte sur les cinq époques', () => {
     const questions = choisirQuestions('mixte', 10, createSeededRng(9));
-    expect(new Set(questions.map((question) => question.theme)).size).toBeGreaterThan(1);
+    expect(questions).toHaveLength(10);
+    expect(new Set(questions.map((question) => question.theme))).toEqual(
+      new Set(['baroque', 'classique', 'romantique', 'moderne', 'contemporain']),
+    );
+    for (const theme of ['baroque', 'classique', 'romantique', 'moderne', 'contemporain']) {
+      expect(questions.filter((question) => question.theme === theme)).toHaveLength(2);
+    }
   });
 
-  it('mélange les options sans perdre la bonne réponse', () => {
+  it('mélange réellement les options et varie la position de la bonne réponse', () => {
     const questions = choisirQuestions('classique', 10, createSeededRng(5));
     for (const question of questions) {
       expect(question.options).toHaveLength(4);
       expect(question.options.some((option) => option.id === question.bonneReponseId)).toBe(true);
     }
+
+    const reordonnees = questions.filter(
+      (question) => question.options[0].id !== QUESTIONS_BY_ID[question.id].options[0].id,
+    );
+    expect(reordonnees.length).toBeGreaterThan(0);
+
+    const positions = questions.map((question) =>
+      question.options.findIndex((option) => option.id === question.bonneReponseId),
+    );
+    expect(new Set(positions).size).toBeGreaterThan(1);
   });
 });
 

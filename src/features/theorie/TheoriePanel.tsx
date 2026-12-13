@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BookOpenCheck, ListChecks } from 'lucide-react';
 import { GuideTheorie } from './GuideTheorie';
 import { QuizTheorie } from './QuizTheorie';
@@ -30,17 +30,30 @@ export function TheoriePanel() {
     return stockage ? lireScores(stockage) : {};
   });
   const contenuRef = useRef<HTMLDivElement>(null);
+  const cibleRef = useRef<string | null>(null);
+  const [cible, setCible] = useState(0);
+
+  useEffect(() => {
+    if (cible === 0 || !cibleRef.current) {
+      return;
+    }
+    const fiche = document.getElementById(`fiche-${cibleRef.current}`);
+    fiche?.scrollIntoView?.({ block: 'start' });
+    (fiche as HTMLElement | null)?.focus?.();
+  }, [cible]);
 
   function voirFiche(id: string) {
     setFicheId(id);
     setOnglet('fiches');
-    contenuRef.current?.scrollIntoView?.({ block: 'start' });
+    cibleRef.current = id;
+    setCible((valeur) => valeur + 1);
   }
 
   function enregistrerScore(theme: ThemeTheorie, points: number, total: number) {
     setScores((actuels) => {
-      const suivants = enregistrerMeilleurScore(actuels, theme, points, total);
       const stockage = stockageLocal();
+      const fusion = stockage ? { ...lireScores(stockage), ...actuels } : actuels;
+      const suivants = enregistrerMeilleurScore(fusion, theme, points, total);
       if (stockage) {
         try {
           ecrireScores(stockage, suivants);
@@ -109,16 +122,17 @@ export function TheoriePanel() {
       </div>
 
       <div ref={contenuRef}>
-        {onglet === 'fiches' ? (
+        <div hidden={onglet !== 'fiches'}>
           <GuideTheorie ficheId={ficheId} onSelect={setFicheId} />
-        ) : (
+        </div>
+        <div hidden={onglet !== 'quiz'}>
           <QuizTheorie
             scores={scores}
             onVoirFiche={voirFiche}
             onEnregistrer={enregistrerScore}
             onEffacerScores={reinitialiserScores}
           />
-        )}
+        </div>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, BookOpen, CheckCircle2, RotateCcw, Sparkles, XCircle } from 'lucide-react';
 import { QuestionChoix } from '../../components/QuestionChoix';
 import { EPOQUES } from '../../data/repertoire';
@@ -56,6 +56,14 @@ export function QuizTheorie({
   const [revele, setRevele] = useState(false);
   const [points, setPoints] = useState(0);
   const [termine, setTermine] = useState(false);
+  const [confirmeEffacement, setConfirmeEffacement] = useState(false);
+  const correctionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (revele) {
+      correctionRef.current?.focus();
+    }
+  }, [revele]);
 
   function demarrer(themeChoisi: ThemeTheorie) {
     setTheme(themeChoisi);
@@ -111,11 +119,22 @@ export function QuizTheorie({
           {Object.keys(scores).length > 0 ? (
             <button
               type="button"
-              onClick={onEffacerScores}
-              className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/60 px-3 py-1.5 text-xs font-semibold text-ink-soft transition hover:bg-white"
+              onClick={() => {
+                if (confirmeEffacement) {
+                  onEffacerScores();
+                  setConfirmeEffacement(false);
+                } else {
+                  setConfirmeEffacement(true);
+                }
+              }}
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                confirmeEffacement
+                  ? 'border-rose bg-rose-soft text-ink'
+                  : 'border-ink/10 bg-white/60 text-ink-soft hover:bg-white'
+              }`}
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden />
-              Effacer mes scores
+              {confirmeEffacement ? 'Confirmer l’effacement' : 'Effacer mes scores'}
             </button>
           ) : null}
         </div>
@@ -153,11 +172,14 @@ export function QuizTheorie({
     const pct = pourcentage(points, questions.length);
     return (
       <div className="space-y-4">
-        <div className="rounded-[2rem] border border-ink/10 bg-jaune-soft/80 p-6 sm:p-8">
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-ink-soft">
+        <div
+          role="status"
+          className="rounded-[2rem] border border-ink/10 bg-jaune-soft/80 p-6 sm:p-8"
+        >
+          <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-ink-soft">
             <Sparkles className="h-4 w-4" aria-hidden />
             Quiz terminé · {themeLabel}
-          </p>
+          </h3>
           <p className="mt-1 font-display text-5xl leading-none text-ink">
             {points} / {questions.length}
           </p>
@@ -205,9 +227,18 @@ export function QuizTheorie({
             Question {index + 1} / {questions.length}
           </h3>
         </div>
-        <span className="rounded-full border border-ink/10 bg-card/70 px-3 py-1.5 text-xs font-semibold text-ink-soft">
-          {points} point{points === 1 ? '' : 's'}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="rounded-full border border-ink/10 bg-card/70 px-3 py-1.5 text-xs font-semibold text-ink-soft">
+            {points} point{points === 1 ? '' : 's'}
+          </span>
+          <button
+            type="button"
+            onClick={changerDeTheme}
+            className="rounded-full border border-ink/10 bg-white/60 px-3 py-1.5 text-xs font-semibold text-ink-soft transition hover:bg-white"
+          >
+            Changer de thème
+          </button>
+        </div>
       </div>
 
       <div
@@ -237,7 +268,10 @@ export function QuizTheorie({
 
       {revele ? (
         <div
-          className={`rounded-2xl px-4 py-3 ${
+          ref={correctionRef}
+          role="status"
+          tabIndex={-1}
+          className={`rounded-2xl px-4 py-3 focus:outline-none ${
             bonneReponse ? 'bg-teal-soft/70' : 'bg-rose-soft/80'
           }`}
         >
