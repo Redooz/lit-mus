@@ -16,7 +16,12 @@ function useRoute(): Route {
   const [route, setRoute] = useState<Route>(() => routeFromHash(window.location.hash));
 
   useEffect(() => {
-    const surChangement = () => setRoute(routeFromHash(window.location.hash));
+    const surChangement = () => {
+      const hash = window.location.hash;
+      if (hash === '' || hash.startsWith('#/')) {
+        setRoute(routeFromHash(hash));
+      }
+    };
     window.addEventListener('hashchange', surChangement);
     return () => window.removeEventListener('hashchange', surChangement);
   }, []);

@@ -28,16 +28,19 @@ export function shuffleWithRng<T>(items: readonly T[], rng: Rng = Math.random): 
   return copie;
 }
 
+/** Durée réellement jouable : un extrait ne peut pas déborder de la Plage d'écoute. */
+export function dureeExtraitEffective(oeuvre: Oeuvre, dureeExtraitSec: number): number {
+  const disponible = oeuvre.plageEcoute.finSec - oeuvre.plageEcoute.debutSec;
+  return Math.min(Math.max(0, dureeExtraitSec), disponible);
+}
+
 export function pickRandomStart(
   oeuvre: Oeuvre,
   dureeExtraitSec: number,
   rng: Rng = Math.random,
 ): number {
   const { debutSec, finSec } = oeuvre.plageEcoute;
-  const dernierDepart = finSec - dureeExtraitSec;
-  if (dernierDepart <= debutSec) {
-    return debutSec;
-  }
+  const dernierDepart = finSec - dureeExtraitEffective(oeuvre, dureeExtraitSec);
   const amplitude = dernierDepart - debutSec;
   return debutSec + Math.min(amplitude, Math.floor(rng() * (amplitude + 1)));
 }
@@ -135,10 +138,11 @@ export function buildExtraitQuiz(
   dureeExtraitSec: number,
   rng: Rng = Math.random,
 ): ExtraitQuiz {
+  const duree = dureeExtraitEffective(oeuvre, dureeExtraitSec);
   return {
     oeuvre,
-    debutSec: pickRandomStart(oeuvre, dureeExtraitSec, rng),
-    dureeExtraitSec,
+    debutSec: pickRandomStart(oeuvre, duree, rng),
+    dureeExtraitSec: duree,
     questionOeuvre: buildOeuvreQuestion(oeuvre, rng),
     questionEpoque: buildEpoqueQuestion(oeuvre),
     questionCategorie: buildCategorieQuestion(oeuvre, rng),

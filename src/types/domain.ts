@@ -71,6 +71,6 @@ export interface ResultatExtrait {
 export interface ConfigSimulation {
   nombreExtraits: 5 | 10 | 15 | 20;
   dureeExtraitSec: 30 | 45 | 60;
-  ecoutesMax: 1 | 2 | 3;
+  ecoutesMax: 1 | 2;
   chronoReponseSec: number | null;
 }

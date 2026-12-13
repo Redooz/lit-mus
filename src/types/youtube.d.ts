@@ -4,8 +4,8 @@ export interface YTPlayer {
   seekTo(seconds: number, allowSeekAhead: boolean): void;
   getCurrentTime(): number;
   getDuration(): number;
-  loadVideoById(options: { videoId: string; startSeconds?: number }): void;
-  cueVideoById(options: { videoId: string; startSeconds?: number }): void;
+  loadVideoById(options: { videoId: string; startSeconds?: number; endSeconds?: number }): void;
+  cueVideoById(options: { videoId: string; startSeconds?: number; endSeconds?: number }): void;
   destroy(): void;
 }
 

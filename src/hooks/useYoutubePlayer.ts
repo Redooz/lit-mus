@@ -138,6 +138,7 @@ export function useYoutubePlayer(options: UseYoutubePlayerOptions = {}) {
             rel: 0,
             origin: window.location.origin,
             start: extrait.debutSec,
+            end: extrait.finSec,
           },
           events: {
             onReady: (event) => {
@@ -173,6 +174,7 @@ export function useYoutubePlayer(options: UseYoutubePlayerOptions = {}) {
         playerRef.current.cueVideoById({
           videoId: extrait.videoId,
           startSeconds: extrait.debutSec,
+          endSeconds: extrait.finSec,
         });
       }
     } catch {

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Ear, LoaderCircle, Pause, Play, RotateCcw, Shuffle, TriangleAlert } from 'lucide-react';
 import { Oeuvre } from '../types/domain';
-import { formatTime, pickRandomStart } from '../lib/quiz';
+import { dureeExtraitEffective, formatTime, pickRandomStart } from '../lib/quiz';
 import { excerptElapsed, hasReachedEnd } from '../lib/player';
 import { consumeListen, createListenBudget, listensLeft } from '../lib/listenBudget';
 import { useYoutubePlayer } from '../hooks/useYoutubePlayer';
@@ -34,11 +34,15 @@ export function BlindPlayer({
     maxEcoutes === null ? null : createListenBudget(maxEcoutes),
   );
 
-  const debutSec = useMemo(
-    () => pickRandomStart(oeuvre, dureeExtraitSec),
+  const dureeExtrait = useMemo(
+    () => dureeExtraitEffective(oeuvre, dureeExtraitSec),
     [oeuvre, dureeExtraitSec],
   );
-  const finSec = debutSec + dureeExtraitSec;
+  const debutSec = useMemo(
+    () => pickRandomStart(oeuvre, dureeExtrait),
+    [oeuvre, dureeExtrait],
+  );
+  const finSec = debutSec + dureeExtrait;
   const bornesRef = useRef({ debutSec, finSec });
   bornesRef.current = { debutSec, finSec };
 
@@ -54,10 +58,12 @@ export function BlindPlayer({
   const { hostRef, status, playing, currentTime, preparer, play, pause, seek, resetError } =
     useYoutubePlayer({ onPlaybackStarted: surLectureDemarree });
 
-  const ecoule = excerptElapsed(currentTime, debutSec, dureeExtraitSec);
+  const ecoule = excerptElapsed(currentTime, debutSec, dureeExtrait);
   const restantes = budget ? listensLeft(budget) : null;
   const epuise = budget !== null && restantes === 0;
   const pret = status === 'ready';
+  const peutReprendre =
+    epuise && currentTime > debutSec + TOLERANCE_DEBUT_SEC && !hasReachedEnd(currentTime, finSec);
 
   useEffect(() => {
     setBudget(maxEcoutes === null ? null : createListenBudget(maxEcoutes));
@@ -118,7 +124,7 @@ export function BlindPlayer({
 
       <div className="relative mt-6 flex h-24 items-end gap-1" aria-hidden>
         {BARRES.map((hauteur, index) => {
-          const progression = ecoule / dureeExtraitSec;
+          const progression = ecoule / dureeExtrait;
           const actif = index / BARRES.length <= progression;
           return (
             <span
@@ -136,7 +142,7 @@ export function BlindPlayer({
         <button
           type="button"
           onClick={basculerLecture}
-          disabled={epuise}
+          disabled={epuise && !peutReprendre}
           aria-label={playing ? 'Mettre en pause' : 'Lire l’extrait'}
           className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-rose text-white shadow-lg shadow-rose/30 transition hover:scale-105 hover:bg-rose/90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
         >
@@ -153,23 +159,24 @@ export function BlindPlayer({
           <input
             type="range"
             min={0}
-            max={dureeExtraitSec}
+            max={dureeExtrait}
             step={1}
             value={Math.round(ecoule)}
             onChange={(event) => seek(Number(event.target.value))}
+            disabled={!pret || epuise}
             aria-label="Position dans l’extrait"
             className="w-full"
           />
           <div className="mt-1 flex justify-between text-xs font-semibold tabular-nums text-ink-soft">
             <span>{formatTime(ecoule)}</span>
-            <span>{formatTime(dureeExtraitSec)}</span>
+            <span>{formatTime(dureeExtrait)}</span>
           </div>
         </div>
 
         <button
           type="button"
           onClick={() => seek(0)}
-          disabled={!pret}
+          disabled={!pret || epuise}
           aria-label="Revenir au début de l’extrait"
           className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/10 bg-white/70 text-ink transition hover:bg-white disabled:opacity-40"
         >

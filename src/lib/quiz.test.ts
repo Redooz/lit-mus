@@ -5,6 +5,7 @@ import {
   buildExtraitQuiz,
   buildSimulationSession,
   choisirDistracteurs,
+  dureeExtraitEffective,
   evaluateReponse,
   formatTime,
   pickNextPracticeOeuvre,
@@ -90,20 +91,27 @@ describe('Point de départ d’un extrait', () => {
     expect(pickRandomStart(oeuvre, 45, () => 1)).toBe(55);
   });
 
-  it('se rabat sur le début quand la plage est trop courte ou tout juste suffisante', () => {
+  it('raccourcit l’extrait plutôt que de déborder d’une plage trop courte', () => {
     const courte = { ...oeuvre, plageEcoute: { debutSec: 10, finSec: 50 } };
     const exacte = { ...oeuvre, plageEcoute: { debutSec: 10, finSec: 55 } };
 
+    expect(dureeExtraitEffective(courte, 45)).toBe(40);
+    expect(dureeExtraitEffective(exacte, 45)).toBe(45);
     expect(pickRandomStart(courte, 45, () => 0.5)).toBe(10);
-    expect(pickRandomStart(exacte, 45, () => 0.5)).toBe(10);
+
+    const quiz = buildExtraitQuiz(courte, 45, () => 0.5);
+    expect(quiz.dureeExtraitSec).toBe(40);
+    expect(quiz.debutSec + quiz.dureeExtraitSec).toBeLessThanOrEqual(
+      courte.plageEcoute.finSec,
+    );
   });
 
   it('garde toujours l’extrait entier dans la plage curatée', () => {
     const rng = createSeededRng(123);
     for (const item of REPERTOIRE) {
-      const depart = pickRandomStart(item, 45, rng);
+      const depart = pickRandomStart(item, 60, rng);
       expect(depart).toBeGreaterThanOrEqual(item.plageEcoute.debutSec);
-      expect(depart + 45).toBeLessThanOrEqual(item.plageEcoute.finSec);
+      expect(depart + 60).toBeLessThanOrEqual(item.plageEcoute.finSec);
     }
   });
 });
