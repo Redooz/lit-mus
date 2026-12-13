@@ -78,7 +78,7 @@ export function QuestionChoix({
                         : 'bg-paper text-ink-soft'
                 }`}
               >
-                {correcte ? (
+                {correcte || (choisie && !revele) ? (
                   <Check className="h-4 w-4" />
                 ) : mauvaise ? (
                   <X className="h-4 w-4" />
