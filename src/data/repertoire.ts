@@ -103,9 +103,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Créé à Mantoue en 1607 pour l’Accademia degli Invaghiti, L’Orfeo est l’un des premiers grands opéras de l’histoire.',
     esthetique: [
-      'Monodie accompagnée soutenue par la basse continue',
-      'Ornementation vocale au service du texte (seconda practica)',
-      'Alternance de récitatif, d’airs et de ritournelles instrumentales',
+      'Théâtre des affects : la musique sert la parole',
+      'Texture de monodie accompagnée, propre à la seconde pratique',
     ],
     comparaison: {
       avec: 'Oratorio',
@@ -134,9 +133,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Tragédie en musique créée à la cour de Louis XIV en 1676, Atys illustre l’opéra français naissant.',
     esthetique: [
-      'Ouverture à la française : section lente pointée puis fugato vif',
-      'Récitatif français sur une déclamation mesurée',
-      'Divertissements et chœurs intégrés au drame',
+      'Style français fondé sur la déclamation et la danse',
+      'Goût de la pompe et du spectacle de cour',
     ],
     comparaison: {
       avec: 'Opéra italien',
@@ -165,9 +163,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Oratorio créé à Dublin en 1742, Le Messie est destiné à la salle de concert, non à la liturgie.',
     esthetique: [
-      'Grand chœur alternant homorythmie et entrées fuguées',
-      'Orchestre avec trompettes et timbales',
-      'Texte biblique en anglais, sans mise en scène',
+      'Écriture chorale monumentale, entre homophonie et fugue',
+      'Drame sacré sans action scénique',
     ],
     comparaison: {
       avec: 'Opéra',
@@ -196,9 +193,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Fugue pour orgue composée vers 1707, représentative du contrepoint baroque allemand.',
     esthetique: [
-      'Sujet bref énoncé seul puis imité à quatre voix',
-      'Contrepoint continu sur pédalier et claviers',
-      'Écriture savante sans texte, purement instrumentale',
+      'Logique contrapuntique fondée sur l’imitation',
+      'Écriture purement instrumentale, sans programme',
     ],
     comparaison: {
       avec: 'Forme sonate',
@@ -227,9 +223,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Sonate pour clavier composée vers 1766, au cœur de la période classique viennoise.',
     esthetique: [
-      'Phrases symétriques et périodiques',
-      'Mélodie chantante sur accompagnement léger',
-      'Trois mouvements aux caractères contrastés',
+      'Équilibre entre mélodie et accompagnement',
+      'Formes claires, articulées par des cadences',
     ],
     comparaison: {
       avec: 'Sonate baroque',
@@ -258,9 +253,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Air de La Flûte enchantée, Singspiel créé à Vienne en 1791, quelques semaines avant la mort de Mozart.',
     esthetique: [
-      'Colorature virtuose et suraiguë',
-      'Singspiel : numéros chantés et dialogues parlés en allemand',
-      'Orchestre classique sans basse continue',
+      'Virtuosité vocale mise au service du drame',
+      'Contraste entre legato lyrique et éclats dramatiques',
     ],
     comparaison: {
       avec: 'Opera seria',
@@ -289,9 +283,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Quatuor de Maddalena Laura Lombardini Sirmen, compositrice et violoniste italienne du XVIIIe siècle.',
     esthetique: [
-      'Écriture galante claire et équilibrée',
-      'Premier violon mélodique, dialogue entre les quatre cordes',
-      'Phrases régulières typiques du style classique',
+      'Style galant : élégance et clarté',
+      'Égalité de dialogue entre les quatre archets',
     ],
     comparaison: {
       avec: 'Trio sonate',
@@ -320,9 +313,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Quatuor n° 14 composé en 1826, au terme de la vie de Beethoven, dans un style déjà tourné vers le romantisme.',
     esthetique: [
-      'Sept mouvements enchaînés sans interruption',
-      'Ouverture fuguée et contrepoint dense',
-      'Tension harmonique et expression introspective',
+      'Forme élargie et liberté des enchaînements',
+      'Expression introspective annonçant le romantisme',
     ],
     comparaison: {
       avec: 'Quatuor classique',
@@ -351,9 +343,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Lied composé en 1814 sur un poème de Goethe, à l’âge de dix-sept ans.',
     esthetique: [
-      'Voix et piano traités à égalité',
-      'Motif de piano continu évoquant le rouet',
-      'Montée dramatique puis silence expressif',
+      'Union intime du poème, de la voix et du piano',
+      'Scène psychologique plutôt que récit narratif',
     ],
     comparaison: {
       avec: 'Mélodie française',
@@ -382,9 +373,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Nocturne composé en 1832, alors que Chopin s’installe à Paris et développe un piano de salon virtuose.',
     esthetique: [
-      'Mélodie ornée et chantante (bel canto)',
-      'Accompagnement en arpèges, rubato expressif',
-      'Climat intime et rêveur',
+      'Lyrisme pianistique proche du bel canto',
+      'Souplesse rythmique et ornementation expressive',
     ],
     comparaison: {
       avec: 'Lied',
@@ -413,9 +403,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Cinquième mouvement de la Symphonie fantastique créée en 1830, manifeste du romantisme orchestral français.',
     esthetique: [
-      'Idée fixe transformée et déformée',
-      'Orchestration spectaculaire : cloches, cuivres, bois grinçants',
-      'Symphonie à programme racontant une histoire',
+      'Esthétique du fantasme et du récit',
+      'Orchestration traitée comme un langage dramatique',
     ],
     comparaison: {
       avec: 'Symphonie absolue',
@@ -444,9 +433,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Sonate de la compositrice et violoniste suédoise Amanda Maier, formée à Leipzig et active dans les salons européens.',
     esthetique: [
-      'Dialogue dense entre violon et piano',
-      'Lyrisme et fougue de la fin du XIXe siècle',
-      'Contraste entre mouvements véhéments et passage chantant',
+      'Lyrisme de chambre à forte densité expressive',
+      'Équilibre concertant entre violon et piano',
     ],
     comparaison: {
       avec: 'Sonate classique',
@@ -475,9 +463,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Première pièce des Estampes (1903), inspirée par les musiques entendues à l’Exposition universelle de 1889.',
     esthetique: [
-      'Gammes pentatoniques et résonances de gamelan',
-      'Harmonies flottantes, peu de tension cadentielle',
-      'Timbre et pédale créant un halo sonore',
+      'Couleur et atmosphère avant le développement',
+      'Harmonie non fonctionnelle, recherche de résonance',
     ],
     comparaison: {
       avec: 'Romantisme',
@@ -506,9 +493,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Cinquième numéro de Pierrot lunaire (1912), mélodrame expressionniste sur des poèmes d’Albert Giraud.',
     esthetique: [
-      'Sprechgesang : voix mi-parlée, mi-chantée',
-      'Atonalité sans centre ni résolution tonale',
-      'Ensemble de chambre aux timbres acides',
+      'Expressionnisme : intensité et fragmentation',
+      'Refus de la hiérarchie tonale',
     ],
     comparaison: {
       avec: 'Musique tonale',
@@ -537,9 +523,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Ouverture de Pulcinella (1920), ballet commandé par Diaghilev et fondé sur des musiques de Pergolèse.',
     esthetique: [
-      'Emprunts au répertoire baroque',
-      'Orchestre de chambre et textures transparentes',
-      'Rythmes nets, harmonies piquantes, détachement expressif',
+      'Clarté et distance néoclassiques',
+      'Réemploi ironique de matériaux anciens',
     ],
     comparaison: {
       avec: 'Néoromantisme',
@@ -568,9 +553,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Mélodie composée en 1911 sur un poème symboliste de Maurice Maeterlinck.',
     esthetique: [
-      'Voix et piano dans une déclamation fluide',
-      'Harmonies raffinées et chatoyantes',
-      'Esthétique symboliste, proche de l’intime',
+      'Esthétique symboliste de l’intime',
+      'Harmonie colorée au service du poème',
     ],
     comparaison: {
       avec: 'Lied',
@@ -599,9 +583,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Étude composée en 1948 au Studio d’essai de la RTF, fondatrice de la musique concrète.',
     esthetique: [
-      'Sons réels enregistrés : locomotives, sifflets, roues',
-      'Montage, boucles et transformations sur bande',
-      'Absence d’instruments et d’interprètes au sens traditionnel',
+      'Écoute du son pour lui-même',
+      'Composition par montage, sans interprète',
     ],
     comparaison: {
       avec: 'Musique électronique',
@@ -630,9 +613,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Étude de 1949 annonçant le sérialisme intégral, écrite pour piano seul.',
     esthetique: [
-      'Chaque hauteur liée à une durée, une intensité et une attaque',
-      'Écriture pointilliste, sans mélodie ni pulsation régulière',
-      'Organisation abstraite des paramètres',
+      'Organisation abstraite du matériau',
+      'Refus du lyrisme et de la pulsation régulière',
     ],
     comparaison: {
       avec: 'Dodécaphonisme',
@@ -661,9 +643,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Section IV de Music for 18 Musicians (1976), somme du minimalisme américain.',
     esthetique: [
-      'Répétition de motifs courts sur une pulsation régulière',
-      'Ensemble de percussions, pianos, voix et vents',
-      'Transformations graduelles d’un matériau minimal',
+      'Processus audible plutôt que développement',
+      'Économie de moyens et écoute du détail',
     ],
     comparaison: {
       avec: 'Sérialisme',
@@ -692,9 +673,8 @@ export const REPERTOIRE: Oeuvre[] = [
     contexte:
       'Œuvre acousmatique de 2003, diffusée sur plusieurs haut-parleurs sans interprète sur scène.',
     esthetique: [
-      'Matières sonores spatialisées',
-      'Résonances métalliques, craquements, nappes immersives',
-      'Composition directe sur support',
+      'Composition du timbre et de l’espace',
+      'Écoute immersive, sans repère instrumental',
     ],
     comparaison: {
       avec: 'Musique mixte',

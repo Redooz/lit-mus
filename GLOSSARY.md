@@ -33,7 +33,7 @@ Le genre, la forme musicale, le type de chant ou le courant esthétique tiré de
 _Avoid_: Tag, type, sous-genre
 
 **Question d'écoute**:
-L'une des trois interrogations à choix multiples (4 options) posées pour un **Extrait** : identifier l'**Œuvre**, son **Époque** et sa **Catégorie stylistique**.
+L'une des trois interrogations à choix multiples posées pour un **Extrait** : identifier l'**Œuvre** (4 options), son **Époque** (5 options) et sa **Catégorie stylistique** (4 options).
 _Avoid_: Quiz item, champ
 
 **Mini-fiche**:

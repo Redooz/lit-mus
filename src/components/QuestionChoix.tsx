@@ -17,8 +17,6 @@ interface QuestionChoixProps {
   revele?: boolean;
 }
 
-const LETTRES = ['A', 'B', 'C', 'D'];
-
 export function QuestionChoix({
   numero,
   intitule,
@@ -85,7 +83,7 @@ export function QuestionChoix({
                 ) : mauvaise ? (
                   <X className="h-4 w-4" />
                 ) : (
-                  LETTRES[index]
+                  String.fromCharCode(65 + index)
                 )}
               </span>
               <span className="min-w-0">

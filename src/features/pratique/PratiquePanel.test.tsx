@@ -19,6 +19,7 @@ describe('Mode Pratique', () => {
 
     const radios = screen.getAllByRole('radio');
     expect(radios).toHaveLength(13);
+    expect(screen.getByText('E')).toBeTruthy();
     fireEvent.click(radios[0]);
     fireEvent.click(radios[4]);
     fireEvent.click(radios[9]);

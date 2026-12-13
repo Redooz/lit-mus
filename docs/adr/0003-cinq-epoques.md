@@ -12,3 +12,4 @@ Le cours distingue la **musique moderne** (Impressionnisme, Néoclassicisme, Ato
 - La **Question d’écoute** sur l’**Époque** propose désormais cinq options.
 - Chaque **Œuvre** est classée en Moderne (Debussy, Schoenberg, Stravinsky, Boulanger) ou en Contemporain (Schaeffer, Messiaen, Reich, Barrett).
 - Les **Fiches de théorie** et les **Thèmes** du quiz suivent exactement les cinq périodes du guide.
+- Les classes d’œuvres par époque passant de huit à quatre membres, le choix des distracteurs ajoute un bonus de proximité entre **Époques** voisines : une œuvre moderne reste un leurre plus crédible qu’une œuvre baroque pour une cible contemporaine.

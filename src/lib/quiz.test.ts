@@ -72,11 +72,23 @@ describe('Répertoire', () => {
   });
 
   it('fournit un contexte, une esthétique et une comparaison pour chaque œuvre', () => {
+    const normaliser = (texte: string) =>
+      texte
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9 ]/g, '');
+
     for (const oeuvre of REPERTOIRE) {
       expect(oeuvre.contexte.length).toBeGreaterThan(40);
       expect(oeuvre.esthetique.length).toBeGreaterThanOrEqual(2);
       expect(oeuvre.comparaison.avec.length).toBeGreaterThan(2);
       expect(oeuvre.comparaison.texte.length).toBeGreaterThan(10);
+
+      const reperes = new Set(oeuvre.reperesEcoute.map(normaliser));
+      for (const trait of oeuvre.esthetique) {
+        expect(reperes.has(normaliser(trait))).toBe(false);
+      }
     }
   });
 });
@@ -147,6 +159,7 @@ describe('Pertinence des distracteurs d’œuvre', () => {
     expect(scoreOeuvreDistracteur(cible, oeuvreFactice('baroque', 'oratorio'))).toBe(5);
     expect(scoreOeuvreDistracteur(cible, oeuvreFactice('romantique', 'opera'))).toBe(4);
     expect(scoreOeuvreDistracteur(cible, oeuvreFactice('baroque', 'fugue'))).toBe(3);
+    expect(scoreOeuvreDistracteur(cible, oeuvreFactice('classique', 'fugue'))).toBe(1);
     expect(scoreOeuvreDistracteur(cible, oeuvreFactice('romantique', 'fugue'))).toBe(0);
   });
 });
@@ -218,7 +231,7 @@ describe('Génération des extraits et QCM', () => {
     }
   });
 
-  it('propose les quatre époques du cours avec leur période', () => {
+  it('propose les cinq époques du cours avec leur période', () => {
     const quiz = buildExtraitQuiz(REPERTOIRE[0], 45, createSeededRng(3));
     expect(quiz.questionEpoque.options).toEqual(
       EPOQUES.map((epoque) => ({
@@ -246,7 +259,7 @@ describe('Génération des extraits et QCM', () => {
       .sort();
 
     expect(distracteurs).toEqual(
-      ['messiaen-mode-valeurs', 'monteverdi-orfeo', 'reich-music-18-musicians'].sort(),
+      ['debussy-pagodes', 'messiaen-mode-valeurs', 'reich-music-18-musicians'].sort(),
     );
   });
 
