@@ -193,10 +193,10 @@ export function BlindPlayer({
         <p aria-live="polite" className="text-xs font-medium text-ink-soft">
           {status === 'error'
             ? 'Le lecteur YouTube n’a pas pu démarrer. Appuie sur lecture pour réessayer.'
-            : epuise
-              ? 'Nombre d’écoutes atteint pour cet extrait.'
-              : playing
-                ? 'Lecture en cours…'
+            : playing
+              ? 'Lecture en cours…'
+              : epuise
+                ? 'Nombre d’écoutes atteint pour cet extrait.'
                 : pret
                   ? 'Extrait prêt à être réécouté.'
                   : 'Le lecteur se prépare…'}
