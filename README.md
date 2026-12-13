@@ -1,5 +1,7 @@
 # Littérature musicale — Révision d'écoutes (LM1)
 
+**Application en ligne : [https://redooz.github.io/lit-mus/](https://redooz.github.io/lit-mus/)**
+
 Application web d'entraînement à la reconnaissance auditive des 20 œuvres de la playlist d'examen du cours **Littérature musicale 1** (LM1, A26).
 
 L'interface est entièrement en français et s'adresse à une étudiante du cours : elle réécoute des extraits à l'aveugle, puis répond à trois questions d'écoute — identifier l'œuvre, son époque et sa catégorie stylistique.

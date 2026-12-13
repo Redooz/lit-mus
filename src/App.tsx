@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, ClipboardCheck, Headphones, Sparkles } from 'lucide-react';
+import { BookOpen, ClipboardCheck, Headphones } from 'lucide-react';
 import { PratiquePanel } from './features/pratique/PratiquePanel';
 import { SimulationPanel } from './features/simulation/SimulationPanel';
+import { RepertoirePanel } from './features/repertoire/RepertoirePanel';
 import { hashForRoute, Route, routeFromHash } from './lib/router';
 import { REPERTOIRE } from './data/repertoire';
 
@@ -26,16 +27,6 @@ function useRoute(): Route {
   }, []);
 
   return route;
-}
-
-function PanneauAVenir({ titre, description }: { titre: string; description: string }) {
-  return (
-    <section className="rounded-[2rem] border border-dashed border-ink/20 bg-card/60 p-10 text-center">
-      <Sparkles className="mx-auto h-8 w-8 text-violet" aria-hidden />
-      <h2 className="mt-3 font-display text-4xl leading-none text-ink">{titre}</h2>
-      <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">{description}</p>
-    </section>
-  );
 }
 
 export default function App() {
@@ -96,12 +87,7 @@ export default function App() {
       <main id="contenu" className="mx-auto w-full max-w-3xl flex-1 px-5 pb-16 pt-8">
         {route === 'pratique' ? <PratiquePanel /> : null}
         {route === 'simulation' ? <SimulationPanel /> : null}
-        {route === 'repertoire' ? (
-          <PanneauAVenir
-            titre="Répertoire"
-            description="Les vingt œuvres du cours, leurs mini-fiches et une écoute libre, pour réviser tranquillement hors des exercices."
-          />
-        ) : null}
+        {route === 'repertoire' ? <RepertoirePanel /> : null}
       </main>
 
       <footer className="mx-auto w-full max-w-5xl px-5 pb-8">
