@@ -46,9 +46,19 @@ export function pickRandomStart(
 }
 
 /** Pertinence d'une œuvre comme distracteur : même époque, même genre, même formation. */
+function sontEpoquesVoisines(a: Oeuvre['epoque'], b: Oeuvre['epoque']): boolean {
+  const indexA = EPOQUES.findIndex((epoque) => epoque.id === a);
+  const indexB = EPOQUES.findIndex((epoque) => epoque.id === b);
+  return Math.abs(indexA - indexB) === 1;
+}
+
 export function scoreOeuvreDistracteur(cible: Oeuvre, candidat: Oeuvre): number {
   let score = 0;
-  if (candidat.epoque === cible.epoque) score += 3;
+  if (candidat.epoque === cible.epoque) {
+    score += 3;
+  } else if (sontEpoquesVoisines(cible.epoque, candidat.epoque)) {
+    score += 1;
+  }
   if (candidat.categorieId === cible.categorieId) score += 2;
   if (CATEGORIE_BY_ID[candidat.categorieId].nature === CATEGORIE_BY_ID[cible.categorieId].nature) {
     score += 2;

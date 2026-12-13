@@ -37,6 +37,9 @@ function oeuvreFactice(epoque: Oeuvre['epoque'], categorieId: string): Oeuvre {
     plageEcoute: { debutSec: 0, finSec: 100 },
     reperesEcoute: [],
     noteCours: '',
+    contexte: '',
+    esthetique: [],
+    comparaison: { avec: '', texte: '' },
   };
 }
 
@@ -58,6 +61,55 @@ describe('Répertoire', () => {
   it('classe le Quatuor op. 131 de Beethoven en Classique', () => {
     const beethoven = REPERTOIRE.find((o) => o.id === 'beethoven-op131');
     expect(beethoven?.epoque).toBe('classique');
+  });
+
+  it('répartit les cinq époques et distingue moderne et contemporain', () => {
+    expect(EPOQUES).toHaveLength(5);
+    expect(new Set(REPERTOIRE.map((oeuvre) => oeuvre.epoque))).toEqual(
+      new Set(EPOQUES.map((epoque) => epoque.id)),
+    );
+    expect(REPERTOIRE.find((o) => o.id === 'debussy-pagodes')?.epoque).toBe('moderne');
+    expect(REPERTOIRE.find((o) => o.id === 'reich-music-18-musicians')?.epoque).toBe(
+      'contemporain',
+    );
+  });
+
+  it('garde chaque année dans les bornes de son époque', () => {
+    const bornes: Record<string, [number, number]> = {
+      baroque: [1600, 1750],
+      classique: [1750, 1827],
+      romantique: [1810, 1900],
+      moderne: [1890, 1945],
+      contemporain: [1945, 2100],
+    };
+
+    for (const oeuvre of REPERTOIRE) {
+      const annee = Number(oeuvre.annee.match(/\d{4}/)?.[0]);
+      const [min, max] = bornes[oeuvre.epoque];
+      expect(annee).toBeGreaterThanOrEqual(min);
+      expect(annee).toBeLessThanOrEqual(max);
+    }
+  });
+
+  it('fournit un contexte, une esthétique et une comparaison pour chaque œuvre', () => {
+    const normaliser = (texte: string) =>
+      texte
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9 ]/g, '');
+
+    for (const oeuvre of REPERTOIRE) {
+      expect(oeuvre.contexte.length).toBeGreaterThan(40);
+      expect(oeuvre.esthetique.length).toBeGreaterThanOrEqual(2);
+      expect(oeuvre.comparaison.avec.length).toBeGreaterThan(2);
+      expect(oeuvre.comparaison.texte.length).toBeGreaterThan(10);
+
+      const reperes = new Set(oeuvre.reperesEcoute.map(normaliser));
+      for (const trait of oeuvre.esthetique) {
+        expect(reperes.has(normaliser(trait))).toBe(false);
+      }
+    }
   });
 });
 
@@ -127,6 +179,7 @@ describe('Pertinence des distracteurs d’œuvre', () => {
     expect(scoreOeuvreDistracteur(cible, oeuvreFactice('baroque', 'oratorio'))).toBe(5);
     expect(scoreOeuvreDistracteur(cible, oeuvreFactice('romantique', 'opera'))).toBe(4);
     expect(scoreOeuvreDistracteur(cible, oeuvreFactice('baroque', 'fugue'))).toBe(3);
+    expect(scoreOeuvreDistracteur(cible, oeuvreFactice('classique', 'fugue'))).toBe(1);
     expect(scoreOeuvreDistracteur(cible, oeuvreFactice('romantique', 'fugue'))).toBe(0);
   });
 });
@@ -198,7 +251,7 @@ describe('Génération des extraits et QCM', () => {
     }
   });
 
-  it('propose les quatre époques du cours avec leur période', () => {
+  it('propose les cinq époques du cours avec leur période', () => {
     const quiz = buildExtraitQuiz(REPERTOIRE[0], 45, createSeededRng(3));
     expect(quiz.questionEpoque.options).toEqual(
       EPOQUES.map((epoque) => ({
@@ -226,7 +279,7 @@ describe('Génération des extraits et QCM', () => {
       .sort();
 
     expect(distracteurs).toEqual(
-      ['debussy-pagodes', 'schoenberg-pierrot-lunaire', 'stravinsky-pulcinella'].sort(),
+      ['debussy-pagodes', 'messiaen-mode-valeurs', 'reich-music-18-musicians'].sort(),
     );
   });
 

@@ -10,10 +10,10 @@ import { SimulationPanel } from './SimulationPanel';
 
 function repondreAuxTroisQuestions() {
   const radios = screen.getAllByRole('radio');
-  expect(radios).toHaveLength(12);
+  expect(radios).toHaveLength(13);
   fireEvent.click(radios[0]);
   fireEvent.click(radios[4]);
-  fireEvent.click(radios[8]);
+  fireEvent.click(radios[9]);
 }
 
 describe('Mode Simulation', () => {
