@@ -5,7 +5,8 @@
     "src/lib/quiz.ts",
     "src/lib/player.ts",
     "src/lib/listenBudget.ts",
-    "src/lib/router.ts"
+    "src/lib/router.ts",
+    "src/lib/simulation.ts"
   ],
   "reporters": ["clear-text", "progress", "json"],
   "thresholds": { "high": 95, "low": 85, "break": 85 },
