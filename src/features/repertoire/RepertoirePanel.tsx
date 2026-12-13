@@ -1,17 +1,23 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { BlindPlayer } from '../../components/BlindPlayer';
 import { MiniFiche } from '../../components/MiniFiche';
 import { EPOQUES, EPOQUE_BY_ID, REPERTOIRE } from '../../data/repertoire';
+import { dureeExtraitEffective } from '../../lib/quiz';
 import type { EpoqueId, Oeuvre } from '../../types/domain';
 
 type Filtre = EpoqueId | 'toutes';
 
 function normaliser(texte: string): string {
   return texte
+    .toLowerCase()
+    .replace(/[’‘`´]/g, "'")
+    .replace(/œ/g, 'oe')
+    .replace(/æ/g, 'ae')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
+    .replace(/oe/g, 'o')
+    .replace(/ae/g, 'a');
 }
 
 const FILTRES: { id: Filtre; label: string }[] = [
@@ -23,6 +29,20 @@ export function RepertoirePanel() {
   const [filtre, setFiltre] = useState<Filtre>('toutes');
   const [recherche, setRecherche] = useState('');
   const [selection, setSelection] = useState<Oeuvre | null>(null);
+  const panneauRef = useRef<HTMLDivElement>(null);
+  const titreRef = useRef<HTMLHeadingElement>(null);
+  const carteRef = useRef<HTMLButtonElement | null>(null);
+  const fermetureRef = useRef(false);
+
+  useEffect(() => {
+    if (selection) {
+      panneauRef.current?.scrollIntoView?.({ block: 'start' });
+      titreRef.current?.focus();
+    } else if (fermetureRef.current) {
+      fermetureRef.current = false;
+      carteRef.current?.focus();
+    }
+  }, [selection]);
 
   const visibles = useMemo(() => {
     const requete = normaliser(recherche.trim());
@@ -83,20 +103,30 @@ export function RepertoirePanel() {
       </div>
 
       {selection ? (
-        <div className="space-y-4 rounded-[2rem] border border-ink/10 bg-violet-soft/30 p-4 sm:p-6">
+        <div
+          ref={panneauRef}
+          className="space-y-4 rounded-[2rem] border border-ink/10 bg-violet-soft/30 p-4 sm:p-6"
+        >
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-xs font-bold uppercase tracking-wide text-violet">
                 Écoute libre
               </p>
-              <h3 className="font-display text-3xl leading-none text-ink">
+              <h3
+                ref={titreRef}
+                tabIndex={-1}
+                className="font-display text-3xl leading-none text-ink focus:outline-none"
+              >
                 {selection.titre}
               </h3>
               <p className="text-sm font-semibold text-ink-soft">{selection.compositeur}</p>
             </div>
             <button
               type="button"
-              onClick={() => setSelection(null)}
+              onClick={() => {
+                fermetureRef.current = true;
+                setSelection(null);
+              }}
               aria-label="Fermer la fiche"
               className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-ink/10 bg-card text-ink transition hover:bg-white"
             >
@@ -110,9 +140,10 @@ export function RepertoirePanel() {
             etiquette="Écoute libre"
             consigne="Écoute l’œuvre en entier (hors applaudissements), puis relis ses repères."
             debutImposeSec={selection.plageEcoute.debutSec}
-            dureeExtraitSec={
-              selection.plageEcoute.finSec - selection.plageEcoute.debutSec
-            }
+            dureeExtraitSec={dureeExtraitEffective(
+              selection,
+              selection.plageEcoute.finSec - selection.plageEcoute.debutSec,
+            )}
             maxEcoutes={null}
           />
 
@@ -129,7 +160,10 @@ export function RepertoirePanel() {
               key={oeuvre.id}
               type="button"
               data-testid="carte-oeuvre"
-              onClick={() => setSelection(oeuvre)}
+              onClick={(event) => {
+                carteRef.current = event.currentTarget;
+                setSelection(oeuvre);
+              }}
               className={`rounded-3xl border p-4 text-left transition ${
                 active
                   ? 'border-violet bg-violet-soft/60'

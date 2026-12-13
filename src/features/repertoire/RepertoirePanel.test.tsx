@@ -24,6 +24,17 @@ describe('Répertoire', () => {
     });
     expect(screen.getAllByTestId('carte-oeuvre')).toHaveLength(1);
     expect(screen.getByText(/La Flûte enchantée/)).toBeTruthy();
+
+    fireEvent.change(screen.getByRole('searchbox'), {
+      target: { value: "l'orfeo" },
+    });
+    expect(screen.getAllByTestId('carte-oeuvre')).toHaveLength(1);
+
+    fireEvent.change(screen.getByRole('searchbox'), {
+      target: { value: 'schoenberg' },
+    });
+    expect(screen.getAllByTestId('carte-oeuvre')).toHaveLength(1);
+    expect(screen.getByText(/Pierrot lunaire/)).toBeTruthy();
   });
 
   it('ouvre la mini-fiche et l’écoute libre d’une œuvre', () => {

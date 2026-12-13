@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BookOpen, ClipboardCheck, Headphones } from 'lucide-react';
 import { PratiquePanel } from './features/pratique/PratiquePanel';
 import { SimulationPanel } from './features/simulation/SimulationPanel';
@@ -31,11 +31,23 @@ function useRoute(): Route {
 
 export default function App() {
   const route = useRoute();
+  const contenuRef = useRef<HTMLElement>(null);
+
+  function allerAuContenu(event: React.MouseEvent<HTMLAnchorElement>) {
+    const cible = contenuRef.current;
+    if (!cible) {
+      return;
+    }
+    event.preventDefault();
+    cible.focus();
+    cible.scrollIntoView({ block: 'start' });
+  }
 
   return (
     <div className="flex min-h-dvh flex-col">
       <a
         href="#contenu"
+        onClick={allerAuContenu}
         className="sr-only rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
       >
         Aller au contenu
@@ -84,7 +96,12 @@ export default function App() {
         </nav>
       </header>
 
-      <main id="contenu" className="mx-auto w-full max-w-3xl flex-1 px-5 pb-16 pt-8">
+      <main
+        ref={contenuRef}
+        id="contenu"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-3xl flex-1 px-5 pb-16 pt-8 focus:outline-none"
+      >
         {route === 'pratique' ? <PratiquePanel /> : null}
         {route === 'simulation' ? <SimulationPanel /> : null}
         {route === 'repertoire' ? <RepertoirePanel /> : null}
