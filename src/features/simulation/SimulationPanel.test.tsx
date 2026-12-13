@@ -47,9 +47,9 @@ describe('Mode Simulation', () => {
     fireEvent.click(screen.getByRole('button', { name: /Commencer la simulation/ }));
 
     const valider = screen.getByRole('button', { name: /Valider et continuer/ });
-    expect((valider as HTMLButtonElement).disabled).toBe(true);
+    expect(valider.getAttribute('aria-disabled')).toBe('true');
 
     fireEvent.click(screen.getAllByRole('radio')[0]);
-    expect((valider as HTMLButtonElement).disabled).toBe(true);
+    expect(valider.getAttribute('aria-disabled')).toBe('true');
   });
 });

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, Clock3, Flag, RotateCcw, X } from 'lucide-react';
 import { BlindPlayer } from '../../components/BlindPlayer';
 import { MiniFiche } from '../../components/MiniFiche';
@@ -38,8 +38,10 @@ function ChoixGroupe<T extends string | number | null>({
   onChange,
 }: ChoixGroupeProps<T>) {
   return (
-    <div>
-      <p className="text-xs font-bold uppercase tracking-wide text-ink-soft">{legende}</p>
+    <fieldset>
+      <legend className="text-xs font-bold uppercase tracking-wide text-ink-soft">
+        {legende}
+      </legend>
       <div className="mt-2 flex flex-wrap gap-2">
         {valeurs.map((option) => (
           <button
@@ -57,7 +59,7 @@ function ChoixGroupe<T extends string | number | null>({
           </button>
         ))}
       </div>
-    </div>
+    </fieldset>
   );
 }
 
@@ -70,6 +72,13 @@ export function SimulationPanel() {
   const [courante, setCourante] = useState<ReponseExtrait>({});
   const [bilan, setBilan] = useState<BilanSimulation | null>(null);
   const [tempsRestant, setTempsRestant] = useState<number | null>(null);
+  const bilanRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (phase === 'bilan') {
+      bilanRef.current?.focus();
+    }
+  }, [phase]);
 
   const extrait = extraits[index];
   const complet = Boolean(courante.oeuvreId && courante.epoqueId && courante.categorieId);
@@ -200,7 +209,12 @@ export function SimulationPanel() {
             <Flag className="h-4 w-4" aria-hidden />
             Bilan de la simulation
           </p>
-          <h2 id="titre-bilan" className="mt-1 font-display text-5xl leading-none text-ink">
+          <h2
+            ref={bilanRef}
+            id="titre-bilan"
+            tabIndex={-1}
+            className="mt-1 font-display text-5xl leading-none text-ink focus:outline-none"
+          >
             {bilan.points} / {bilan.total}
           </h2>
           <p className="mt-1 text-lg font-bold text-ink">{bilan.pourcentage} %</p>
@@ -262,6 +276,9 @@ export function SimulationPanel() {
           <h2 id="titre-epreuve" className="font-display text-4xl leading-none text-ink">
             Extrait {index + 1} / {extraits.length}
           </h2>
+          <p className="sr-only" aria-live="polite">
+            Extrait {index + 1} sur {extraits.length}
+          </p>
         </div>
         <div className="flex items-center gap-2">
           {tempsRestant !== null ? (
@@ -335,7 +352,7 @@ export function SimulationPanel() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs font-semibold text-ink-soft">
+            <p id="simulation-indice" className="text-xs font-semibold text-ink-soft">
               {complet
                 ? dernier
                   ? 'Prêt pour le bilan final.'
@@ -345,8 +362,9 @@ export function SimulationPanel() {
             <button
               type="button"
               onClick={valider}
-              disabled={!complet}
-              className="inline-flex items-center gap-2 rounded-full bg-rose px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-rose/25 transition hover:bg-rose/90 disabled:cursor-not-allowed disabled:opacity-40"
+              aria-disabled={!complet}
+              aria-describedby="simulation-indice"
+              className="inline-flex items-center gap-2 rounded-full bg-rose px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-rose/25 transition hover:bg-rose/90 aria-disabled:cursor-not-allowed aria-disabled:opacity-40"
             >
               {dernier ? 'Voir le bilan' : 'Valider et continuer'}
               <ArrowRight className="h-4 w-4" aria-hidden />
@@ -366,8 +384,8 @@ function Pastille({ ok, label }: { ok: boolean; label: string }) {
       }`}
     >
       {ok ? <Check className="h-3.5 w-3.5" aria-hidden /> : <X className="h-3.5 w-3.5" aria-hidden />}
-      <span className="sr-only">{label} </span>
-      {label}
+      <span aria-hidden>{label}</span>
+      <span className="sr-only">{ok ? `${label} : réussie` : `${label} : manquée`}</span>
     </span>
   );
 }
