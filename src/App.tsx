@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { BookOpen, ClipboardCheck, Headphones } from 'lucide-react';
+import { BookOpen, ClipboardCheck, GraduationCap, Headphones } from 'lucide-react';
 import { PratiquePanel } from './features/pratique/PratiquePanel';
 import { SimulationPanel } from './features/simulation/SimulationPanel';
+import { TheoriePanel } from './features/theorie/TheoriePanel';
 import { RepertoirePanel } from './features/repertoire/RepertoirePanel';
 import { hashForRoute, Route, routeFromHash } from './lib/router';
 import { REPERTOIRE } from './data/repertoire';
@@ -9,6 +10,7 @@ import { REPERTOIRE } from './data/repertoire';
 const ONGLETS: { route: Route; label: string; icone: typeof Headphones }[] = [
   { route: 'pratique', label: 'Mode Pratique', icone: Headphones },
   { route: 'simulation', label: 'Mode Simulation', icone: ClipboardCheck },
+  { route: 'theorie', label: 'Théorie', icone: GraduationCap },
   { route: 'repertoire', label: 'Répertoire', icone: BookOpen },
 ];
 
@@ -61,8 +63,8 @@ export default function App() {
               Littérature musicale
             </h1>
             <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink-soft">
-              Reconnais les œuvres de la playlist à l’oreille : l’œuvre, son époque et sa
-              catégorie stylistique.
+              Reconnais les œuvres à l’oreille, puis révise le guide d’examen : contextes,
+              esthétiques et comparaisons.
             </p>
           </div>
           <p className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-card/70 px-4 py-2 text-xs font-bold uppercase tracking-wide text-ink-soft">
@@ -104,6 +106,7 @@ export default function App() {
       >
         {route === 'pratique' ? <PratiquePanel /> : null}
         {route === 'simulation' ? <SimulationPanel /> : null}
+        {route === 'theorie' ? <TheoriePanel /> : null}
         {route === 'repertoire' ? <RepertoirePanel /> : null}
       </main>
 

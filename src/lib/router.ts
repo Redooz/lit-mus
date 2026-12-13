@@ -1,6 +1,6 @@
-export type Route = 'pratique' | 'simulation' | 'repertoire';
+export type Route = 'pratique' | 'simulation' | 'theorie' | 'repertoire';
 
-export const ROUTES: readonly Route[] = ['pratique', 'simulation', 'repertoire'];
+export const ROUTES: readonly Route[] = ['pratique', 'simulation', 'theorie', 'repertoire'];
 
 export const ROUTE_PAR_DEFAUT: Route = 'pratique';
 
