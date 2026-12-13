@@ -37,6 +37,9 @@ function oeuvreFactice(epoque: Oeuvre['epoque'], categorieId: string): Oeuvre {
     plageEcoute: { debutSec: 0, finSec: 100 },
     reperesEcoute: [],
     noteCours: '',
+    contexte: '',
+    esthetique: [],
+    comparaison: { avec: '', texte: '' },
   };
 }
 
@@ -58,6 +61,23 @@ describe('Répertoire', () => {
   it('classe le Quatuor op. 131 de Beethoven en Classique', () => {
     const beethoven = REPERTOIRE.find((o) => o.id === 'beethoven-op131');
     expect(beethoven?.epoque).toBe('classique');
+  });
+
+  it('répartit les cinq époques et distingue moderne et contemporain', () => {
+    expect(EPOQUES).toHaveLength(5);
+    expect(REPERTOIRE.find((o) => o.id === 'debussy-pagodes')?.epoque).toBe('moderne');
+    expect(REPERTOIRE.find((o) => o.id === 'reich-music-18-musicians')?.epoque).toBe(
+      'contemporain',
+    );
+  });
+
+  it('fournit un contexte, une esthétique et une comparaison pour chaque œuvre', () => {
+    for (const oeuvre of REPERTOIRE) {
+      expect(oeuvre.contexte.length).toBeGreaterThan(40);
+      expect(oeuvre.esthetique.length).toBeGreaterThanOrEqual(2);
+      expect(oeuvre.comparaison.avec.length).toBeGreaterThan(2);
+      expect(oeuvre.comparaison.texte.length).toBeGreaterThan(10);
+    }
   });
 });
 
@@ -226,7 +246,7 @@ describe('Génération des extraits et QCM', () => {
       .sort();
 
     expect(distracteurs).toEqual(
-      ['debussy-pagodes', 'schoenberg-pierrot-lunaire', 'stravinsky-pulcinella'].sort(),
+      ['messiaen-mode-valeurs', 'monteverdi-orfeo', 'reich-music-18-musicians'].sort(),
     );
   });
 

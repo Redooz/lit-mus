@@ -18,10 +18,10 @@ describe('Mode Pratique', () => {
     expect(verifier.getAttribute('aria-disabled')).toBe('true');
 
     const radios = screen.getAllByRole('radio');
-    expect(radios).toHaveLength(12);
+    expect(radios).toHaveLength(13);
     fireEvent.click(radios[0]);
     fireEvent.click(radios[4]);
-    fireEvent.click(radios[8]);
+    fireEvent.click(radios[9]);
 
     expect(verifier.getAttribute('aria-disabled')).toBe('false');
     fireEvent.click(verifier);
@@ -38,7 +38,7 @@ describe('Mode Pratique', () => {
     const radios = screen.getAllByRole('radio');
     fireEvent.click(radios[0]);
     fireEvent.click(radios[4]);
-    fireEvent.click(radios[8]);
+    fireEvent.click(radios[9]);
     fireEvent.click(screen.getByRole('button', { name: /Vérifier mes réponses/ }));
     fireEvent.click(screen.getByRole('button', { name: /Extrait suivant/ }));
 

@@ -21,8 +21,12 @@ L'intervalle temporel utile d'une **Œuvre** (excluant silences, présentations 
 _Avoid_: Timestamp, trim, crop
 
 **Époque**:
-L'une des quatre grandes périodes historiques retenues pour le cours : **Baroque**, **Classique** (incluant le Quatuor op. 131 de Beethoven), **Romantique** ou **Moderne et contemporain** (XXe–XXIe siècles).
+L'une des cinq grandes périodes historiques retenues pour le cours : **Baroque** (env. 1600–1750), **Classique** (env. 1750–1827, incluant le Quatuor op. 131 de Beethoven), **Romantique** (env. 1820–1900), **Moderne** (env. 1890–1945) et **Contemporain** (depuis 1945).
 _Avoid_: Ère, siècle, style
+
+**Courant**:
+Une subdivision esthétique d'une **Époque** : **Impressionnisme**, **Néoclassicisme** et **Atonalité** pour la période moderne ; **Musique électroacoustique**, **Sérialisme intégral** et **Musique minimaliste / répétitive** pour la période contemporaine.
+_Avoid_: Genre, style, mouvement
 
 **Catégorie stylistique**:
 Le genre, la forme musicale, le type de chant ou le courant esthétique tiré de la terminologie du cours qui caractérise une **Œuvre** (ex. Opéra, Oratorio, Fugue, Sonate, Quatuor à cordes, Lied, Nocturne, Symphonie à programme, Impressionnisme, Atonalité, Néoclassicisme, Mélodie, Musique concrète / électroacoustique, Sérialisme intégral, Musique minimaliste / répétitive).
@@ -33,8 +37,40 @@ L'une des trois interrogations à choix multiples (4 options) posées pour un **
 _Avoid_: Quiz item, champ
 
 **Mini-fiche**:
-Le résumé pédagogique affiché après validation en **Mode Pratique**, en fin de **Mode Simulation** ou dans le **Répertoire**, regroupant l'**Œuvre**, son **Époque**, sa **Catégorie stylistique** et les repères d'écoute tirés des notes de cours.
+Le résumé pédagogique affiché après validation en **Mode Pratique**, en fin de **Mode Simulation** ou dans le **Répertoire**, regroupant l'**Œuvre**, son **Époque**, sa **Catégorie stylistique**, son **Contexte**, ses traits **Esthétiques**, ses repères d'écoute et sa ligne **À comparer**.
 _Avoid_: Tooltip, explication, carte
+
+**Contexte**:
+Le court rappel historique d'une **Œuvre** ou d'une **Fiche de théorie** : circonstances de création, commanditaire, lieu, moment.
+_Avoid_: Biographie, anecdote
+
+**Esthétique**:
+Les deux ou trois traits généraux qui caractérisent le langage musical d'une **Œuvre**, d'une **Époque** ou d'un **Courant** (forme, effectif, harmonie, rapport au texte).
+_Avoid_: Style, ambiance
+
+**À comparer**:
+La mise en relation explicite attendue à l'examen entre deux notions voisines (opéra et oratorio, concerto grosso et concerto de soliste, Lied et mélodie, forme fermée et forme ouverte).
+_Avoid_: Note, remarque
+
+**Fiche de théorie**:
+Une fiche du **Guide** consacrée à une **Époque**, un **Courant** ou une **Notion transversale**, structurée en **Contexte**, **Esthétique**, « Dans les autres arts », **À comparer** et exemples.
+_Avoid_: Article, page de cours
+
+**Notion transversale**:
+Un concept qui traverse plusieurs **Époques** et fait l'objet d'une **Fiche de théorie** propre : opéra et oratorio, concerto, forme sonate, Lied et mélodie, forme ouverte, opéra aujourd'hui.
+_Avoid_: Thème, chapitre
+
+**Thème**:
+L'unité de révision du **Quiz théorique** : l'une des cinq **Époques** ou le mode **Mixte** qui puise dans toutes.
+_Avoid_: Catégorie, filtre
+
+**Quiz théorique**:
+Une série de dix questions à choix multiples sur un **Thème**, avec validation, correction immédiate, explication et lien vers la **Fiche de théorie** correspondante.
+_Avoid_: Examen, test, interrogation
+
+**Meilleur score**:
+Le meilleur résultat obtenu à un **Quiz théorique** pour un **Thème**, conservé dans le navigateur de l'étudiante.
+_Avoid_: Note, moyenne
 
 **Mode Pratique**:
 Une séance d'entraînement libre avec contrôles audio complets (réécoute illimitée, barre de progression, changement de passage) et correction immédiate accompagnée de la **Mini-fiche**.
