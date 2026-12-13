@@ -20,6 +20,7 @@ interface BlindPlayerProps {
   consigne?: string;
   dureeExtraitSec?: number;
   maxEcoutes?: number | null;
+  debutImposeSec?: number;
   onNext?: () => void;
 }
 
@@ -28,6 +29,7 @@ export function BlindPlayer({
   consigne = 'Écoute l’extrait à l’aveugle, puis identifie l’œuvre, son époque et sa catégorie stylistique.',
   dureeExtraitSec = DUREE_EXTRAIT_PAR_DEFAUT,
   maxEcoutes = null,
+  debutImposeSec,
   onNext,
 }: BlindPlayerProps) {
   const [budget, setBudget] = useState(() =>
@@ -38,10 +40,11 @@ export function BlindPlayer({
     () => dureeExtraitEffective(oeuvre, dureeExtraitSec),
     [oeuvre, dureeExtraitSec],
   );
-  const debutSec = useMemo(
+  const debutAleatoire = useMemo(
     () => pickRandomStart(oeuvre, dureeExtrait),
     [oeuvre, dureeExtrait],
   );
+  const debutSec = debutImposeSec ?? debutAleatoire;
   const finSec = debutSec + dureeExtrait;
   const bornesRef = useRef({ debutSec, finSec });
   bornesRef.current = { debutSec, finSec };

@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, ClipboardCheck, Headphones, NotebookPen, Sparkles } from 'lucide-react';
-import { BlindPlayer } from './components/BlindPlayer';
-import { pickNextPracticeOeuvre } from './lib/quiz';
+import { BookOpen, ClipboardCheck, Headphones, Sparkles } from 'lucide-react';
+import { PratiquePanel } from './features/pratique/PratiquePanel';
 import { hashForRoute, Route, routeFromHash } from './lib/router';
 import { REPERTOIRE } from './data/repertoire';
-import { Oeuvre } from './types/domain';
 
 const ONGLETS: { route: Route; label: string; icone: typeof Headphones }[] = [
   { route: 'pratique', label: 'Mode Pratique', icone: Headphones },
@@ -27,57 +25,6 @@ function useRoute(): Route {
   }, []);
 
   return route;
-}
-
-function PanneauPratique() {
-  const [oeuvre, setOeuvre] = useState<Oeuvre>(() => pickNextPracticeOeuvre(null));
-  const [generation, setGeneration] = useState(0);
-
-  function autreExtrait() {
-    setOeuvre((actuelle) => pickNextPracticeOeuvre(actuelle.id));
-    setGeneration((valeur) => valeur + 1);
-  }
-
-  return (
-    <section aria-labelledby="titre-pratique" className="space-y-6">
-      <div>
-        <h2 id="titre-pratique" className="font-display text-4xl leading-none text-ink">
-          Mode Pratique
-        </h2>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">
-          Réécoute autant de fois que tu veux, sans pression. Chaque extrait revient avec les
-          mêmes trois questions : l’œuvre, son époque et sa catégorie stylistique.
-        </p>
-      </div>
-
-      <BlindPlayer
-        key={`${oeuvre.id}-${generation}`}
-        oeuvre={oeuvre}
-        onNext={autreExtrait}
-      />
-
-      <aside className="rounded-3xl border border-ink/10 bg-card/70 p-5">
-        <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-ink">
-          <NotebookPen className="h-4 w-4 text-violet" aria-hidden />
-          À savoir
-        </h3>
-        <ul className="mt-3 grid gap-2 text-sm text-ink-soft sm:grid-cols-3">
-          <li className="rounded-2xl bg-violet-soft/60 px-3 py-2">
-            <strong className="block text-ink">Œuvre</strong>
-            Titre et compositeur, parmi quatre propositions proches.
-          </li>
-          <li className="rounded-2xl bg-jaune-soft/70 px-3 py-2">
-            <strong className="block text-ink">Époque</strong>
-            Baroque, Classique, Romantique ou Moderne et contemporain.
-          </li>
-          <li className="rounded-2xl bg-teal-soft/70 px-3 py-2">
-            <strong className="block text-ink">Catégorie</strong>
-            Le genre ou le courant entendu : opéra, lied, fugue, sérialisme…
-          </li>
-        </ul>
-      </aside>
-    </section>
-  );
 }
 
 function PanneauAVenir({ titre, description }: { titre: string; description: string }) {
@@ -146,7 +93,7 @@ export default function App() {
       </header>
 
       <main id="contenu" className="mx-auto w-full max-w-3xl flex-1 px-5 pb-16 pt-8">
-        {route === 'pratique' ? <PanneauPratique /> : null}
+        {route === 'pratique' ? <PratiquePanel /> : null}
         {route === 'simulation' ? (
           <PanneauAVenir
             titre="Mode Simulation"
