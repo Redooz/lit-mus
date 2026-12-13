@@ -52,16 +52,17 @@ export function BlindPlayer({
     if (!depuisLeDebut && !hasReachedEnd(positionSec, bornes.finSec)) {
       return;
     }
-    setBudget((actuel) => (actuel ? consumeListen(actuel) : actuel));
+    setBudget((actuel) => (actuel ? (consumeListen(actuel) ?? actuel) : actuel));
   }, []);
 
-  const { hostRef, status, playing, currentTime, preparer, play, pause, seek, resetError } =
+  const { hostRef, status, playing, currentTime, preparer, play, pause, seek } =
     useYoutubePlayer({ onPlaybackStarted: surLectureDemarree });
 
   const ecoule = excerptElapsed(currentTime, debutSec, dureeExtrait);
   const restantes = budget ? listensLeft(budget) : null;
   const epuise = budget !== null && restantes === 0;
   const pret = status === 'ready';
+  const ecouteControlee = maxEcoutes !== null;
   const peutReprendre =
     epuise && currentTime > debutSec + TOLERANCE_DEBUT_SEC && !hasReachedEnd(currentTime, finSec);
 
@@ -73,16 +74,20 @@ export function BlindPlayer({
     void preparer({ videoId: oeuvre.youtubeId, debutSec, finSec });
   }, [preparer, oeuvre.youtubeId, debutSec, finSec]);
 
+  function relancerExtrait() {
+    void preparer({ videoId: oeuvre.youtubeId, debutSec, finSec });
+  }
+
   function basculerLecture() {
     if (playing) {
       pause();
       return;
     }
     if (status === 'error') {
-      resetError();
+      relancerExtrait();
       return;
     }
-    if (epuise || !pret) {
+    if ((epuise && !peutReprendre) || !pret) {
       return;
     }
     play();
@@ -163,7 +168,7 @@ export function BlindPlayer({
             step={1}
             value={Math.round(ecoule)}
             onChange={(event) => seek(Number(event.target.value))}
-            disabled={!pret || epuise}
+            disabled={!pret || epuise || ecouteControlee}
             aria-label="Position dans l’extrait"
             className="w-full"
           />
@@ -176,7 +181,7 @@ export function BlindPlayer({
         <button
           type="button"
           onClick={() => seek(0)}
-          disabled={!pret || epuise}
+          disabled={!pret || epuise || ecouteControlee}
           aria-label="Revenir au début de l’extrait"
           className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/10 bg-white/70 text-ink transition hover:bg-white disabled:opacity-40"
         >
@@ -215,10 +220,7 @@ export function BlindPlayer({
           Vérifie ta connexion Internet, puis réessaie.
           <button
             type="button"
-            onClick={() => {
-              resetError();
-              void preparer({ videoId: oeuvre.youtubeId, debutSec, finSec });
-            }}
+            onClick={relancerExtrait}
             className="rounded-full bg-ink px-3 py-1 text-paper transition hover:bg-ink/90"
           >
             Réessayer

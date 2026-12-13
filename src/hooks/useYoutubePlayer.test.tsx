@@ -128,6 +128,7 @@ describe('useYoutubePlayer', () => {
       await result.current.preparer({ videoId: 'abc', debutSec: 30, finSec: 75 });
     });
     const player = FakePlayer.instances[0];
+    act(() => player.emettrePret());
 
     await act(async () => {
       await result.current.preparer({ videoId: 'def', debutSec: 5, finSec: 50 });
@@ -140,5 +141,6 @@ describe('useYoutubePlayer', () => {
       endSeconds: 50,
     });
     expect(result.current.currentTime).toBe(5);
+    expect(result.current.status).toBe('ready');
   });
 });

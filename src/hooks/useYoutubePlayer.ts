@@ -15,6 +15,9 @@ export interface UseYoutubePlayerOptions {
   onPlaybackStarted?: (positionSec: number) => void;
 }
 
+const DELAI_API_MS = 12000;
+const DELAI_PRET_MS = 15000;
+
 let apiPromise: Promise<YTNamespace> | null = null;
 
 function loadIframeApi(): Promise<YTNamespace> {
@@ -26,14 +29,35 @@ function loadIframeApi(): Promise<YTNamespace> {
   }
 
   apiPromise = new Promise<YTNamespace>((resolve, reject) => {
+    let termine = false;
+    let minuterie = 0;
+
+    const echouer = (erreur: Error) => {
+      if (termine) return;
+      termine = true;
+      window.clearTimeout(minuterie);
+      apiPromise = null;
+      reject(erreur);
+    };
+
+    const reussir = (yt: YTNamespace) => {
+      if (termine) return;
+      termine = true;
+      window.clearTimeout(minuterie);
+      resolve(yt);
+    };
+
+    minuterie = window.setTimeout(() => {
+      echouer(new Error("Le lecteur YouTube met trop de temps à répondre."));
+    }, DELAI_API_MS);
+
     const precedent = window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady = () => {
       precedent?.();
       if (window.YT?.Player) {
-        resolve(window.YT);
+        reussir(window.YT);
       } else {
-        apiPromise = null;
-        reject(new Error("L'API YouTube n'a pas pu être initialisée."));
+        echouer(new Error("L'API YouTube n'a pas pu être initialisée."));
       }
     };
 
@@ -42,8 +66,7 @@ function loadIframeApi(): Promise<YTNamespace> {
     script.async = true;
     script.onerror = () => {
       script.remove();
-      apiPromise = null;
-      reject(new Error("Le lecteur YouTube n'a pas pu être chargé."));
+      echouer(new Error("Le lecteur YouTube n'a pas pu être chargé."));
     };
     document.head.appendChild(script);
   });
@@ -57,6 +80,9 @@ export function useYoutubePlayer(options: UseYoutubePlayerOptions = {}) {
   const bornesRef = useRef<{ debutSec: number; finSec: number } | null>(null);
   const extraitRef = useRef<ExtraitAudio | null>(null);
   const demandeLectureRef = useRef(false);
+  const pretRef = useRef(false);
+  const erreurRef = useRef(false);
+  const attenteRef = useRef<number | null>(null);
   const callbackRef = useRef(options.onPlaybackStarted);
 
   const [status, setStatus] = useState<PlayerStatus>('idle');
@@ -66,6 +92,13 @@ export function useYoutubePlayer(options: UseYoutubePlayerOptions = {}) {
   useEffect(() => {
     callbackRef.current = options.onPlaybackStarted;
   }, [options.onPlaybackStarted]);
+
+  const effacerAttente = useCallback(() => {
+    if (attenteRef.current !== null) {
+      window.clearTimeout(attenteRef.current);
+      attenteRef.current = null;
+    }
+  }, []);
 
   const syncTime = useCallback(() => {
     const player = playerRef.current;
@@ -93,37 +126,67 @@ export function useYoutubePlayer(options: UseYoutubePlayerOptions = {}) {
 
   useEffect(
     () => () => {
+      effacerAttente();
       playerRef.current?.destroy();
       playerRef.current = null;
+      pretRef.current = false;
     },
-    [],
+    [effacerAttente],
   );
 
-  const preparer = useCallback(async (extrait: ExtraitAudio) => {
-    extraitRef.current = extrait;
-    bornesRef.current = { debutSec: extrait.debutSec, finSec: extrait.finSec };
-    demandeLectureRef.current = false;
-    setPlaying(false);
-    setCurrentTime(extrait.debutSec);
-    setStatus('loading');
+  const preparer = useCallback(
+    async (extrait: ExtraitAudio) => {
+      extraitRef.current = extrait;
+      bornesRef.current = { debutSec: extrait.debutSec, finSec: extrait.finSec };
+      demandeLectureRef.current = false;
+      setPlaying(false);
+      setCurrentTime(extrait.debutSec);
+      setStatus('loading');
 
-    try {
-      const YT = await loadIframeApi();
-      const host = hostRef.current;
-      if (!host) {
-        setStatus('error');
-        return;
-      }
-
-      const iframeExistant = host.querySelector('iframe');
-      if (!playerRef.current || !iframeExistant || !host.isConnected) {
+      if (erreurRef.current) {
+        effacerAttente();
         playerRef.current?.destroy();
         playerRef.current = null;
+        pretRef.current = false;
+        erreurRef.current = false;
+      }
+
+      try {
+        const YT = await loadIframeApi();
+        const host = hostRef.current;
+        if (!host) {
+          erreurRef.current = true;
+          setStatus('error');
+          return;
+        }
+
+        const iframeExistant = host.querySelector('iframe');
+        const lecteurExistant = playerRef.current;
+
+        if (lecteurExistant && !pretRef.current) {
+          // Le lecteur est encore en cours d'initialisation : onReady lira la dernière extrait.
+          return;
+        }
+
+        if (lecteurExistant && iframeExistant && host.isConnected) {
+          lecteurExistant.cueVideoById({
+            videoId: extrait.videoId,
+            startSeconds: extrait.debutSec,
+            endSeconds: extrait.finSec,
+          });
+          setStatus('ready');
+          return;
+        }
+
+        effacerAttente();
+        lecteurExistant?.destroy();
+        playerRef.current = null;
+        pretRef.current = false;
 
         const cible = document.createElement('div');
         host.appendChild(cible);
 
-        playerRef.current = new YT.Player(cible, {
+        const lecteur = new YT.Player(cible, {
           videoId: extrait.videoId,
           width: 200,
           height: 120,
@@ -142,6 +205,9 @@ export function useYoutubePlayer(options: UseYoutubePlayerOptions = {}) {
           },
           events: {
             onReady: (event) => {
+              effacerAttente();
+              pretRef.current = true;
+              erreurRef.current = false;
               const courant = extraitRef.current;
               if (courant) {
                 event.target.seekTo(courant.debutSec, true);
@@ -158,6 +224,9 @@ export function useYoutubePlayer(options: UseYoutubePlayerOptions = {}) {
                 }
               } else if (event.data === YT.PlayerState.BUFFERING) {
                 setPlaying(true);
+              } else if (event.data === YT.PlayerState.CUED) {
+                setStatus('ready');
+                setPlaying(false);
               } else {
                 demandeLectureRef.current = false;
                 setPlaying(false);
@@ -165,23 +234,31 @@ export function useYoutubePlayer(options: UseYoutubePlayerOptions = {}) {
               }
             },
             onError: () => {
+              effacerAttente();
+              pretRef.current = false;
+              erreurRef.current = true;
               setStatus('error');
               setPlaying(false);
             },
           },
         });
-      } else {
-        playerRef.current.cueVideoById({
-          videoId: extrait.videoId,
-          startSeconds: extrait.debutSec,
-          endSeconds: extrait.finSec,
-        });
+
+        playerRef.current = lecteur;
+        attenteRef.current = window.setTimeout(() => {
+          if (playerRef.current === lecteur && !pretRef.current) {
+            erreurRef.current = true;
+            setStatus('error');
+          }
+        }, DELAI_PRET_MS);
+      } catch {
+        effacerAttente();
+        erreurRef.current = true;
+        setStatus('error');
+        setPlaying(false);
       }
-    } catch {
-      setStatus('error');
-      setPlaying(false);
-    }
-  }, [syncTime]);
+    },
+    [effacerAttente, syncTime],
+  );
 
   const play = useCallback(() => {
     const player = playerRef.current;
@@ -213,10 +290,6 @@ export function useYoutubePlayer(options: UseYoutubePlayerOptions = {}) {
     setCurrentTime(cible);
   }, []);
 
-  const resetError = useCallback(() => {
-    setStatus(playerRef.current ? 'ready' : 'idle');
-  }, []);
-
   return {
     hostRef,
     status,
@@ -226,6 +299,5 @@ export function useYoutubePlayer(options: UseYoutubePlayerOptions = {}) {
     play,
     pause,
     seek,
-    resetError,
   };
 }

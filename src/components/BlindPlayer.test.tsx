@@ -5,6 +5,7 @@ import { REPERTOIRE } from '../data/repertoire';
 import type { UseYoutubePlayerOptions } from '../hooks/useYoutubePlayer';
 
 const mocks = vi.hoisted(() => ({
+  currentTime: 0,
   preparer: vi.fn(),
   play: vi.fn(),
   pause: vi.fn(),
@@ -20,7 +21,7 @@ vi.mock('../hooks/useYoutubePlayer', () => ({
       hostRef: { current: null },
       status: 'ready' as const,
       playing: false,
-      currentTime: 0,
+      currentTime: mocks.currentTime,
       preparer: mocks.preparer,
       play: mocks.play,
       pause: mocks.pause,
@@ -59,6 +60,24 @@ describe('BlindPlayer', () => {
     expect((screen.getByLabelText('Position dans l’extrait') as HTMLInputElement).disabled).toBe(
       true,
     );
+
+    act(() => mocks.options?.onPlaybackStarted?.(99999));
+    expect(screen.getByText('0 écoutes restantes')).toBeTruthy();
+  });
+
+  it('permet de reprendre un extrait à mi-parcours quand le budget est épuisé', () => {
+    const aleatoire = vi.spyOn(Math, 'random').mockReturnValue(0);
+    mocks.currentTime = 30;
+    render(<BlindPlayer oeuvre={REPERTOIRE[0]} maxEcoutes={1} />);
+
+    act(() => mocks.options?.onPlaybackStarted?.(99999));
+    expect(screen.getByText('0 écoutes restantes')).toBeTruthy();
+
+    const bouton = screen.getByLabelText('Lire l’extrait') as HTMLButtonElement;
+    expect(bouton.disabled).toBe(false);
+    fireEvent.click(bouton);
+    expect(mocks.play).toHaveBeenCalledTimes(1);
+    aleatoire.mockRestore();
   });
 
   it('laisse les écoutes illimitées en Mode Pratique', () => {
