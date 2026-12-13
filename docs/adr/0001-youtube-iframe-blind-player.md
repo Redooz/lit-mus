@@ -12,3 +12,5 @@ Les **Extraits** sont lus directement depuis les vidéos de la playlist YouTube 
 
 - L'application nécessite une connexion Internet pour lire les vidéos et dépend du maintien en ligne et de l'autorisation d'intégration de ces 20 vidéos YouTube.
 - En **Mode Simulation**, les contrôles natifs YouTube doivent rester inaccessibles (superposition bloquante / conteneur masqué) pour empêcher l'utilisateur de voir le titre ou de contourner la limite d'écoutes.
+- Le titre peut aussi apparaître dans la surface média du système (contrôles de lecture du navigateur ou du téléphone), que l'iframe YouTube alimente automatiquement. Cette fuite est acceptée : elle ne permet pas de contourner l'écoute, seulement de voir le titre pendant la lecture.
+- Le masquage est une garantie d'usage, pas de sécurité : les identifiants vidéo et les titres du **Répertoire** sont présents dans le bundle JavaScript statique et dans l'URL de l'iframe. Une personne qui ouvre les outils de développement peut toujours retrouver l'œuvre ; l'application ne doit donc pas fonder une note d'examen ou une quelconque intégrité sur ce masquage.

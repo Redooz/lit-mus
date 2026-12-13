@@ -15,6 +15,8 @@ npm run build   # tsc -b && vite build
 npm test        # vitest run
 ```
 
+Les changements de logique unitaire (`src/lib`) passent aussi `npm run mutation` (Stryker, seuil 85 %).
+
 ## Décisions
 
 Toute décision d'architecture structurante est consignée dans `docs/adr/` et le vocabulaire partagé dans `GLOSSARY.md`.
