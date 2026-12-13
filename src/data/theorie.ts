@@ -7,12 +7,14 @@ export const FICHES_EPOQUES: FicheTheorie[] = [
     type: 'epoque',
     epoque: 'baroque',
     contexte:
-      'Vers 1600, l’Italie invente l’opéra et la monodie accompagnée. Les monarchies absolues et les Églises catholique et protestante commandent des œuvres monumentales.',
+      'Vers 1600, à Florence, la Camerata et les académies inventent l’opéra et la monodie accompagnée. Les monarchies absolues et les Églises catholique et protestante commandent des œuvres monumentales.',
     esthetique: [
       'Basse continue et monodie accompagnée',
       'Goût de l’ornement, du contraste et du mouvement',
       'Théâtre des affects : émouvoir par le texte et la musique',
       'Contrepoint savant (fugue) et formes instrumentales naissantes',
+      'Clavier : clavecin, clavicorde et orgue',
+      'Styles de clavier : Frescobaldi et Couperin (ornement), Bach (contrepoint), Scarlatti (sonate)',
     ],
     autresArts:
       'Peinture au clair-obscur et en mouvement (Le Caravage), sculpture théâtrale (Le Bernin), architecture des palais et des églises.',
@@ -26,6 +28,11 @@ export const FICHES_EPOQUES: FicheTheorie[] = [
         texte:
           'Le concerto grosso oppose un groupe de solistes à l’orchestre ; le concerto de soliste met un instrument seul en avant.',
       },
+      {
+        titre: 'Opéra italien, français et anglais',
+        texte:
+          'L’Italie invente l’opéra ; la France y résiste avant de créer la tragédie lyrique de Lully ; l’Angleterre mêle Purcell, ballad opera et oratorio anglais de Haendel.',
+      },
     ],
     exemples: ['Monteverdi, L’Orfeo', 'Lully, Atys', 'Haendel, Le Messie', 'Bach, Petite fugue en sol mineur'],
   },
@@ -35,12 +42,13 @@ export const FICHES_EPOQUES: FicheTheorie[] = [
     type: 'epoque',
     epoque: 'classique',
     contexte:
-      'Le Siècle des Lumières valorise la raison, la nature et le progrès. La musique instrumentale se développe dans les salons, les concerts publics et les cours éclairées.',
+      'Le Siècle des Lumières valorise la raison, la nature et le progrès. La musique instrumentale se développe dans les salons, les concerts publics et les cours éclairées. À la fin de la période, Gluck réforme l’opéra à Vienne (1762) puis à Paris (1774).',
     esthetique: [
       'Clarté, équilibre et symétrie des phrases',
       'Formes fixes : sonate, symphonie, quatuor',
       'Mélodie chantante soutenue par une harmonie lisible',
       'Disparition progressive de la basse continue',
+      'Symphonie en quatre mouvements et quatuor à parties indépendantes',
     ],
     autresArts:
       'Néoclassicisme en peinture et en architecture (retour à l’Antiquité), littérature des Lumières et théâtre de la raison.',
@@ -48,7 +56,12 @@ export const FICHES_EPOQUES: FicheTheorie[] = [
       {
         titre: 'Opéra seria et opéra réformé',
         texte:
-          'L’opera seria privilégie la virtuosité ; Gluck fait du drame et de la vérité expressive la priorité.',
+          'L’opera seria privilégie la virtuosité ; Gluck, à Vienne puis à Paris, veut un drame simple et vrai, avec chœurs, récitatif accompagné et orchestre au service de l’action.',
+      },
+      {
+        titre: 'Symphonie et quatuor classiques',
+        texte:
+          'La symphonie organise l’orchestre en quatre mouvements ; le quatuor confie une partie indépendante à chacun des quatre archets, sans basse continue.',
       },
       {
         titre: 'Concerto baroque et concerto classique',
@@ -75,6 +88,9 @@ export const FICHES_EPOQUES: FicheTheorie[] = [
       'Formes élargies ou fragmentaires',
       'Harmonie chromatique et orchestre agrandi',
       'Piano roi, virtuosité et chant instrumental',
+      'Thèmes : nature, ruines, nuit, mort, spiritualité, Moyen Âge, exotisme, héros',
+      'Piano : pédale, miniature, formes libres et virtuosité de concert',
+      'Symphonie : orchestre élargi, forme cyclique et poème symphonique',
     ],
     autresArts:
       'Peinture de la nature et des ruines (Friedrich), lyrisme de Delacroix, littérature de Goethe et Hugo.',
@@ -312,7 +328,7 @@ export const NOTIONS_TRANSVERSALES: FicheTheorie[] = [
     type: 'notion',
     epoque: 'baroque',
     contexte:
-      'L’opéra naît vers 1600 en Italie ; l’oratorio se développe au XVIIe siècle comme drame sacré en concert.',
+      'L’opéra naît vers 1600 à Florence, dans le cercle de la Camerata et des académies ; l’oratorio se développe au XVIIe siècle comme drame sacré en concert.',
     esthetique: [
       'Opéra : mise en scène, décors, costumes, action dramatique',
       'Oratorio : chœur et solistes, texte sacré, sans scène',
@@ -325,6 +341,11 @@ export const NOTIONS_TRANSVERSALES: FicheTheorie[] = [
         titre: 'Opéra et oratorio',
         texte:
           'Même matériau vocal et orchestral, mais l’un est joué, l’autre est donné en concert.',
+      },
+      {
+        titre: 'Opéra italien, français et anglais',
+        texte:
+          'Florence et l’Italie lancent le genre ; la France résiste puis crée la tragédie lyrique ; l’Angleterre passe de Purcell au ballad opera et à l’oratorio de Haendel.',
       },
     ],
     exemples: ['Monteverdi, L’Orfeo', 'Haendel, Le Messie'],
@@ -397,6 +418,30 @@ export const NOTIONS_TRANSVERSALES: FicheTheorie[] = [
     exemples: ['Schubert, Gretchen am Spinnrade', 'Lili Boulanger, Reflets'],
   },
   {
+    id: 'opera-romantique',
+    titre: 'L’opéra romantique',
+    type: 'notion',
+    epoque: 'romantique',
+    contexte:
+      'Au XIXe siècle, l’opéra devient un spectacle de masse. Weber ouvre l’opéra romantique allemand avec Der Freischütz (1821) ; Paris développe le grand opéra, tandis que Verdi et Wagner dominent la seconde moitié du siècle.',
+    esthetique: [
+      'Drame continu plutôt que suite d’airs fermés',
+      'Orchestre élargi et chœurs nombreux',
+      'Leitmotiv et thèmes associés aux personnages',
+      'Livrets tirés de l’histoire, de la légende ou du roman',
+    ],
+    autresArts:
+      'Littérature de Walter Scott, Victor Hugo et des romantiques allemands ; peinture historique et orientaliste.',
+    comparaisons: [
+      {
+        titre: 'Opéra romantique et opéra classique',
+        texte:
+          'L’opéra classique sépare airs et récitatifs ; l’opéra romantique recherche la continuité dramatique et un orchestre expressif.',
+      },
+    ],
+    exemples: ['Weber, Der Freischütz', 'Wagner, Tristan und Isolde', 'Verdi, La Traviata'],
+  },
+  {
     id: 'forme-ouverte',
     titre: 'La forme ouverte',
     type: 'notion',
@@ -416,7 +461,7 @@ export const NOTIONS_TRANSVERSALES: FicheTheorie[] = [
           'La forme fermée fixe le déroulement ; la forme ouverte le rend variable.',
       },
     ],
-    exemples: ['Œuvres de Stockhausen, Boulez ou Cage (hors playlist)'],
+    exemples: ['Stockhausen, Klavierstück XI', 'Cage, Sonatas and Interludes', 'Boulez, Sonate n° 3 (hors playlist)'],
   },
   {
     id: 'opera-aujourdhui',
@@ -438,7 +483,7 @@ export const NOTIONS_TRANSVERSALES: FicheTheorie[] = [
           'Le premier repose sur une narration et une scène classiques ; le second déplace les lieux et les médias.',
       },
     ],
-    exemples: ['Créations contemporaines (hors playlist)'],
+    exemples: ['Adams, Nixon in China', 'Saariaho, L’Amour de loin (hors playlist)'],
   },
 ];
 

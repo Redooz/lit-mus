@@ -21,7 +21,7 @@ L'intervalle temporel utile d'une **Œuvre** (excluant silences, présentations 
 _Avoid_: Timestamp, trim, crop
 
 **Époque**:
-L'une des cinq grandes périodes historiques retenues pour le cours : **Baroque** (env. 1600–1750), **Classique** (env. 1750–1827, incluant le Quatuor op. 131 de Beethoven), **Romantique** (env. 1820–1900), **Moderne** (env. 1890–1945) et **Contemporain** (depuis 1945).
+L'une des cinq grandes périodes historiques retenues pour le cours : **Baroque** (env. 1600–1750), **Classique** (env. 1750–1827, incluant le Quatuor op. 131 de Beethoven), **Romantique** (env. 1810–1900), **Moderne** (env. 1890–1945) et **Contemporain** (depuis 1945).
 _Avoid_: Ère, siècle, style
 
 **Courant**:

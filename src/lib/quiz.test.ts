@@ -65,10 +65,30 @@ describe('Répertoire', () => {
 
   it('répartit les cinq époques et distingue moderne et contemporain', () => {
     expect(EPOQUES).toHaveLength(5);
+    expect(new Set(REPERTOIRE.map((oeuvre) => oeuvre.epoque))).toEqual(
+      new Set(EPOQUES.map((epoque) => epoque.id)),
+    );
     expect(REPERTOIRE.find((o) => o.id === 'debussy-pagodes')?.epoque).toBe('moderne');
     expect(REPERTOIRE.find((o) => o.id === 'reich-music-18-musicians')?.epoque).toBe(
       'contemporain',
     );
+  });
+
+  it('garde chaque année dans les bornes de son époque', () => {
+    const bornes: Record<string, [number, number]> = {
+      baroque: [1600, 1750],
+      classique: [1750, 1827],
+      romantique: [1810, 1900],
+      moderne: [1890, 1945],
+      contemporain: [1945, 2100],
+    };
+
+    for (const oeuvre of REPERTOIRE) {
+      const annee = Number(oeuvre.annee.match(/\d{4}/)?.[0]);
+      const [min, max] = bornes[oeuvre.epoque];
+      expect(annee).toBeGreaterThanOrEqual(min);
+      expect(annee).toBeLessThanOrEqual(max);
+    }
   });
 
   it('fournit un contexte, une esthétique et une comparaison pour chaque œuvre', () => {

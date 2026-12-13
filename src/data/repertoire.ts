@@ -3,7 +3,7 @@ import { CategorieStylistique, EpoqueDefinition, Oeuvre } from '../types/domain'
 export const EPOQUES: EpoqueDefinition[] = [
   { id: 'baroque', label: 'Baroque', periode: 'env. 1600 – 1750' },
   { id: 'classique', label: 'Classique', periode: 'env. 1750 – 1827' },
-  { id: 'romantique', label: 'Romantique', periode: 'env. 1820 – 1900' },
+  { id: 'romantique', label: 'Romantique', periode: 'env. 1810 – 1900' },
   { id: 'moderne', label: 'Moderne', periode: 'env. 1890 – 1945' },
   { id: 'contemporain', label: 'Contemporain', periode: 'depuis 1945' },
 ];
@@ -284,7 +284,7 @@ export const REPERTOIRE: Oeuvre[] = [
       'Quatuor de Maddalena Laura Lombardini Sirmen, compositrice et violoniste italienne du XVIIIe siècle.',
     esthetique: [
       'Style galant : élégance et clarté',
-      'Égalité de dialogue entre les quatre archets',
+      'Dialogue concertant, premier violon mélodique',
     ],
     comparaison: {
       avec: 'Trio sonate',
