@@ -60,8 +60,14 @@ describe('Simulation', () => {
 
   it('gradue la mention selon le pourcentage', () => {
     expect(mentionBilan(100)).toMatch(/Excellent/);
+    expect(mentionBilan(90)).toMatch(/Excellent/);
+    expect(mentionBilan(89)).toMatch(/Bonne maîtrise/);
     expect(mentionBilan(75)).toMatch(/Bonne maîtrise/);
+    expect(mentionBilan(70)).toMatch(/Bonne maîtrise/);
+    expect(mentionBilan(69)).toMatch(/bases/);
     expect(mentionBilan(55)).toMatch(/bases/);
+    expect(mentionBilan(50)).toMatch(/bases/);
+    expect(mentionBilan(49)).toMatch(/retravailler/);
     expect(mentionBilan(20)).toMatch(/retravailler/);
   });
 });
