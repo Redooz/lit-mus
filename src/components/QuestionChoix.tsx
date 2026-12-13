@@ -55,7 +55,7 @@ export function QuestionChoix({
           return (
             <label
               key={option.id}
-              className={`flex cursor-pointer items-center gap-3 rounded-2xl border px-3 py-2.5 transition ${etat} ${
+              className={`flex cursor-pointer items-center gap-3 rounded-2xl border px-3 py-2.5 transition focus-within:ring-2 focus-within:ring-violet focus-within:ring-offset-2 focus-within:ring-offset-card ${etat} ${
                 revele ? 'cursor-default' : 'hover:border-violet/50 hover:bg-violet-soft/40'
               }`}
             >
@@ -95,6 +95,8 @@ export function QuestionChoix({
                 {option.sousTitre ? (
                   <span className="block text-xs text-ink-soft">{option.sousTitre}</span>
                 ) : null}
+                {correcte ? <span className="sr-only">Réponse correcte</span> : null}
+                {mauvaise ? <span className="sr-only">Ta réponse, incorrecte</span> : null}
               </span>
             </label>
           );

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, RotateCcw, Sparkles } from 'lucide-react';
 import { BlindPlayer } from '../../components/BlindPlayer';
 import { MiniFiche } from '../../components/MiniFiche';
@@ -22,6 +22,14 @@ export function PratiquePanel() {
   const [reponses, setReponses] = useState<ReponseExtrait>({});
   const [resultat, setResultat] = useState<ResultatExtrait | null>(null);
   const [serie, setSerie] = useState({ extraits: 0, points: 0, total: 0 });
+  const titreRef = useRef<HTMLHeadingElement>(null);
+  const resultatRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (resultat) {
+      resultatRef.current?.focus();
+    }
+  }, [resultat]);
 
   const complet = Boolean(reponses.oeuvreId && reponses.epoqueId && reponses.categorieId);
 
@@ -50,6 +58,7 @@ export function PratiquePanel() {
     setQuiz(buildExtraitQuiz(prochaine, DUREE_EXTRAIT_SEC));
     setReponses({});
     setResultat(null);
+    titreRef.current?.focus();
   }
 
   function reinitialiserSerie() {
@@ -60,7 +69,12 @@ export function PratiquePanel() {
     <section aria-labelledby="titre-pratique" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 id="titre-pratique" className="font-display text-4xl leading-none text-ink">
+          <h2
+            ref={titreRef}
+            id="titre-pratique"
+            tabIndex={-1}
+            className="font-display text-4xl leading-none text-ink focus:outline-none"
+          >
             Mode Pratique
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">
@@ -129,7 +143,11 @@ export function PratiquePanel() {
 
       {resultat ? (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-ink/10 bg-jaune-soft/80 p-5">
+          <div
+            ref={resultatRef}
+            tabIndex={-1}
+            className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-ink/10 bg-jaune-soft/80 p-5 focus:outline-none"
+          >
             <div className="flex items-center gap-3">
               <CheckCircle2 className="h-8 w-8 text-ink" aria-hidden />
               <div>
@@ -155,14 +173,15 @@ export function PratiquePanel() {
         </div>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs font-semibold text-ink-soft">
+          <p id="pratique-indice" className="text-xs font-semibold text-ink-soft">
             {complet ? 'Les trois réponses sont prêtes.' : 'Réponds aux trois questions pour vérifier.'}
           </p>
           <button
             type="button"
             onClick={verifier}
-            disabled={!complet}
-            className="inline-flex items-center gap-2 rounded-full bg-rose px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-rose/25 transition hover:bg-rose/90 disabled:cursor-not-allowed disabled:opacity-40"
+            aria-disabled={!complet}
+            aria-describedby="pratique-indice"
+            className="inline-flex items-center gap-2 rounded-full bg-rose px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-rose/25 transition hover:bg-rose/90 aria-disabled:cursor-not-allowed aria-disabled:opacity-40"
           >
             <Sparkles className="h-4 w-4" aria-hidden />
             Vérifier mes réponses

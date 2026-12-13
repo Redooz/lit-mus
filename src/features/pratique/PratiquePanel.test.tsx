@@ -15,7 +15,7 @@ describe('Mode Pratique', () => {
     render(<PratiquePanel />);
 
     const verifier = screen.getByRole('button', { name: /Vérifier mes réponses/ });
-    expect((verifier as HTMLButtonElement).disabled).toBe(true);
+    expect(verifier.getAttribute('aria-disabled')).toBe('true');
 
     const radios = screen.getAllByRole('radio');
     expect(radios).toHaveLength(12);
@@ -23,7 +23,7 @@ describe('Mode Pratique', () => {
     fireEvent.click(radios[4]);
     fireEvent.click(radios[8]);
 
-    expect((verifier as HTMLButtonElement).disabled).toBe(false);
+    expect(verifier.getAttribute('aria-disabled')).toBe('false');
     fireEvent.click(verifier);
 
     expect(screen.getByText('Mini-fiche')).toBeTruthy();
@@ -43,8 +43,8 @@ describe('Mode Pratique', () => {
     fireEvent.click(screen.getByRole('button', { name: /Extrait suivant/ }));
 
     expect(
-      (screen.getByRole('button', { name: /Vérifier mes réponses/ }) as HTMLButtonElement).disabled,
-    ).toBe(true);
+      screen.getByRole('button', { name: /Vérifier mes réponses/ }).getAttribute('aria-disabled'),
+    ).toBe('true');
     expect(screen.queryByText('Mini-fiche')).toBeNull();
   });
 });
