@@ -21,6 +21,7 @@ interface BlindPlayerProps {
   dureeExtraitSec?: number;
   maxEcoutes?: number | null;
   debutImposeSec?: number;
+  etiquette?: string;
   onNext?: () => void;
 }
 
@@ -30,6 +31,7 @@ export function BlindPlayer({
   dureeExtraitSec = DUREE_EXTRAIT_PAR_DEFAUT,
   maxEcoutes = null,
   debutImposeSec,
+  etiquette = 'Écoute à l’aveugle',
   onNext,
 }: BlindPlayerProps) {
   const [budget, setBudget] = useState(() =>
@@ -117,7 +119,7 @@ export function BlindPlayer({
       <div className="relative flex flex-wrap items-center justify-between gap-3">
         <span className="inline-flex items-center gap-2 rounded-full bg-rose-soft px-3 py-1 text-xs font-bold uppercase tracking-wide text-ink">
           <Ear className="h-4 w-4" aria-hidden />
-          Écoute à l’aveugle
+          {etiquette}
         </span>
         <span className="rounded-full border border-ink/10 bg-white/60 px-3 py-1 text-xs font-semibold text-ink-soft">
           {budget === null

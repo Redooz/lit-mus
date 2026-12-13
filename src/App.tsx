@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
-import { BookOpen, ClipboardCheck, Headphones, Sparkles } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { BookOpen, ClipboardCheck, Headphones } from 'lucide-react';
 import { PratiquePanel } from './features/pratique/PratiquePanel';
 import { SimulationPanel } from './features/simulation/SimulationPanel';
+import { RepertoirePanel } from './features/repertoire/RepertoirePanel';
 import { hashForRoute, Route, routeFromHash } from './lib/router';
 import { REPERTOIRE } from './data/repertoire';
 
@@ -28,23 +29,25 @@ function useRoute(): Route {
   return route;
 }
 
-function PanneauAVenir({ titre, description }: { titre: string; description: string }) {
-  return (
-    <section className="rounded-[2rem] border border-dashed border-ink/20 bg-card/60 p-10 text-center">
-      <Sparkles className="mx-auto h-8 w-8 text-violet" aria-hidden />
-      <h2 className="mt-3 font-display text-4xl leading-none text-ink">{titre}</h2>
-      <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">{description}</p>
-    </section>
-  );
-}
-
 export default function App() {
   const route = useRoute();
+  const contenuRef = useRef<HTMLElement>(null);
+
+  function allerAuContenu(event: React.MouseEvent<HTMLAnchorElement>) {
+    const cible = contenuRef.current;
+    if (!cible) {
+      return;
+    }
+    event.preventDefault();
+    cible.focus();
+    cible.scrollIntoView({ block: 'start' });
+  }
 
   return (
     <div className="flex min-h-dvh flex-col">
       <a
         href="#contenu"
+        onClick={allerAuContenu}
         className="sr-only rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
       >
         Aller au contenu
@@ -93,15 +96,15 @@ export default function App() {
         </nav>
       </header>
 
-      <main id="contenu" className="mx-auto w-full max-w-3xl flex-1 px-5 pb-16 pt-8">
+      <main
+        ref={contenuRef}
+        id="contenu"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-3xl flex-1 px-5 pb-16 pt-8 focus:outline-none"
+      >
         {route === 'pratique' ? <PratiquePanel /> : null}
         {route === 'simulation' ? <SimulationPanel /> : null}
-        {route === 'repertoire' ? (
-          <PanneauAVenir
-            titre="Répertoire"
-            description="Les vingt œuvres du cours, leurs mini-fiches et une écoute libre, pour réviser tranquillement hors des exercices."
-          />
-        ) : null}
+        {route === 'repertoire' ? <RepertoirePanel /> : null}
       </main>
 
       <footer className="mx-auto w-full max-w-5xl px-5 pb-8">
